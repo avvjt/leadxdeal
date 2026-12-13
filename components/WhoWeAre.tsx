@@ -18,6 +18,7 @@ import {
   Users,
   BarChart3,
   TrendingUp,
+  Mail,
 } from "lucide-react";
 
 const LIME = "#E8FF00";
@@ -583,13 +584,13 @@ export default function WhoWeAre() {
               <SectionLabel>Why LeadXDeal</SectionLabel>
 
               <AccentHeading>
-                Built around one simple idea.
-              </AccentHeading>
+  Built around one simple idea.
+</AccentHeading>
 
-              <p className={`mx-auto mt-6 max-w-2xl ${sectionDescription}`}>
-                You sell. We build the pipeline.
-              </p>
-            </motion.div>
+<p className="mt-5 text-sm font-medium text-zinc-500 sm:text-base">
+  You sell. We build the pipeline.
+</p>
+</motion.div>
           </div>
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

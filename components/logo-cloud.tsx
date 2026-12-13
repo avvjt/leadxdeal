@@ -1,3 +1,4 @@
+
 "use client";
 
 import { InfiniteSlider } from "@/components/ui/infinite-slider";
@@ -24,10 +25,10 @@ const industryRows = [
 
 function IndustryPill({ name }: { name: string }) {
   return (
-    <div className="group flex min-h-[54px] shrink-0 items-center gap-3 rounded-full border border-[#E8FF00]/20 bg-[#E8FF00]/[0.035] px-5 py-3 transition-all duration-300 hover:border-[#E8FF00]/60 hover:bg-[#E8FF00]/[0.09] hover:shadow-[0_0_30px_rgba(232,255,0,0.08)] sm:min-h-[62px] sm:px-7">
-      <span className="h-2 w-2 shrink-0 rounded-full bg-[#E8FF00] shadow-[0_0_12px_rgba(232,255,0,0.65)] transition-transform duration-300 group-hover:scale-125" />
+    <div className="group flex min-h-[54px] shrink-0 items-center gap-3 rounded-full border border-[#230958]/15 bg-[#F0ECF8] px-5 py-3 transition-all duration-300 hover:border-[#DF583E]/60 hover:bg-[#E8DFF5] hover:shadow-[0_8px_25px_rgba(35,9,88,0.08)] sm:min-h-[62px] sm:px-7">
+      <span className="h-2 w-2 shrink-0 rounded-full bg-[#DF583E] transition-transform duration-300 group-hover:scale-125" />
 
-      <span className="whitespace-nowrap text-sm font-bold tracking-wide text-[#E8FF00] sm:text-base">
+      <span className="whitespace-nowrap text-sm font-bold tracking-wide text-[#230958] sm:text-base">
         {name}
       </span>
     </div>
@@ -36,23 +37,23 @@ function IndustryPill({ name }: { name: string }) {
 
 export default function LogoCloud() {
   return (
-    <section className="relative isolate overflow-hidden border-y border-white/[0.08] bg-[#070909] py-16 text-white sm:py-20 lg:py-24">
-      {/* Background grid */}
+    <section className="relative isolate overflow-hidden border-y border-[#230958]/10 bg-white py-16 text-[#230958] sm:py-20 lg:py-24">
+
+      {/* BACKGROUND EFFECTS */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px)",
+            "linear-gradient(rgba(35,9,88,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(35,9,88,0.18) 1px, transparent 1px)",
           backgroundSize: "44px 44px",
         }}
       />
 
-      {/* Ambient lime glow */}
       <motion.div
         aria-hidden="true"
         animate={{
-          opacity: [0.3, 0.55, 0.3],
+          opacity: [0.12, 0.22, 0.12],
           scale: [1, 1.12, 1],
         }}
         transition={{
@@ -60,54 +61,66 @@ export default function LogoCloud() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute -left-40 top-1/2 h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-[#E8FF00]/[0.08] blur-[130px]"
+        className="pointer-events-none absolute -left-40 top-1/2 h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-[#230958]/[0.07] blur-[130px]"
       />
 
-      {/* Turquoise glow */}
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/3 h-[400px] w-[400px] rounded-full bg-[#20BFC2]/[0.09] blur-[130px]"
+        animate={{
+          opacity: [0.08, 0.17, 0.08],
+          scale: [1, 1.1, 1],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute -right-40 top-1/3 h-[400px] w-[400px] rounded-full bg-[#DF583E]/[0.10] blur-[130px]"
       />
 
       <div className="relative mx-auto max-w-7xl">
-        {/* Section heading */}
+
+        {/* SECTION HEADING */}
         <div className="mx-auto mb-12 max-w-3xl px-5 text-center sm:mb-14 sm:px-8">
+
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#E8FF00]/20 bg-[#E8FF00]/[0.045] px-4 py-2"
+            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#230958]/15 bg-[#F0ECF8] px-4 py-2"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E8FF00] opacity-50" />
-              <span className="relative h-2 w-2 rounded-full bg-[#E8FF00]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#DF583E] opacity-50" />
+              <span className="relative h-2 w-2 rounded-full bg-[#DF583E]" />
             </span>
 
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#E8FF00] sm:text-xs">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#230958] sm:text-xs">
               Industries We Serve
             </span>
           </motion.div>
 
+          {/* HEADING */}
           <motion.h2
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-3xl font-black leading-tight tracking-[-0.045em] text-white sm:text-4xl md:text-5xl lg:text-6xl"
+            className="text-3xl font-black leading-tight tracking-[-0.045em] text-[#230958] sm:text-4xl md:text-5xl lg:text-6xl"
           >
             Built for your industry.
-            <span className="mt-1 block text-[#E8FF00]">
+            <span className="mt-1 block text-[#DF583E]">
               Designed for growth.
             </span>
           </motion.h2>
 
+          {/* DESCRIPTION */}
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-neutral-400 sm:text-base sm:leading-8"
+            className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#51465C] sm:text-base sm:leading-8"
           >
             From specialist service providers to growing B2B companies, explore
             the industries where targeted prospecting and qualified sales
@@ -115,7 +128,7 @@ export default function LogoCloud() {
           </motion.p>
         </div>
 
-        {/* Animated industry ticker */}
+        {/* ANIMATED INDUSTRY TICKER */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -123,7 +136,7 @@ export default function LogoCloud() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="relative space-y-4 overflow-hidden py-3 sm:space-y-5"
         >
-          {/* Row 1 — moves left */}
+          {/* ROW 1 */}
           <InfiniteSlider
             gap={14}
             speed={35}
@@ -134,7 +147,7 @@ export default function LogoCloud() {
             ))}
           </InfiniteSlider>
 
-          {/* Row 2 — moves right */}
+          {/* ROW 2 */}
           <InfiniteSlider
             gap={14}
             speed={30}
@@ -146,7 +159,7 @@ export default function LogoCloud() {
             ))}
           </InfiniteSlider>
 
-          {/* Row 3 — moves left */}
+          {/* ROW 3 */}
           <InfiniteSlider
             gap={14}
             speed={38}
@@ -157,12 +170,12 @@ export default function LogoCloud() {
             ))}
           </InfiniteSlider>
 
-          {/* Soft edge fades */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#070909] to-transparent sm:w-20 lg:w-28" />
+          {/* EDGE FADES */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent sm:w-20 lg:w-28" />
 
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#070909] to-transparent sm:w-20 lg:w-28" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:w-20 lg:w-28" />
 
-          {/* Progressive blur */}
+          {/* PROGRESSIVE BLUR */}
           <ProgressiveBlur
             className="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 sm:w-16 lg:w-24"
             direction="left"
@@ -176,18 +189,23 @@ export default function LogoCloud() {
           />
         </motion.div>
 
-        {/* Bottom accent */}
+        {/* BOTTOM ACCENT */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0.7 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mx-auto mt-10 h-px w-2/3 max-w-2xl origin-center bg-gradient-to-r from-transparent via-[#20BFC2]/50 to-transparent sm:mt-12"
+          className="mx-auto mt-10 h-[2px] w-2/3 max-w-2xl origin-center bg-gradient-to-r from-transparent via-[#DF583E] to-transparent sm:mt-12"
         />
 
-        <p className="mt-5 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 sm:text-xs">
-          Targeted outreach · Qualified conversations · B2B growth
+        <p className="mt-5 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-[#51465C] sm:text-xs">
+          <span className="text-[#230958]">Targeted outreach</span>
+          {" · "}
+          <span className="text-[#DF583E]">Qualified conversations</span>
+          {" · "}
+          <span className="text-[#230958]">B2B growth</span>
         </p>
+
       </div>
     </section>
   );

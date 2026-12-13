@@ -15,6 +15,7 @@ export default function VideoShowcase({
 }: VideoShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
   const isInView = useInView(sectionRef, {
     once: true,
     amount: 0.2,
@@ -41,19 +42,13 @@ export default function VideoShowcase({
     <section
       ref={sectionRef}
       aria-label="LeadXDeal video showcase"
-      className="
-        relative isolate overflow-hidden
-        bg-white px-4 py-16
-        dark:bg-[#0a0a0a]
-        sm:px-6 sm:py-20
-        lg:px-8 lg:py-28
-      "
+      className="relative isolate overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
-      {/* Ambient background glow */}
+      {/* BACKGROUND EFFECTS */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <motion.div
           animate={{
-            opacity: [0.12, 0.24, 0.12],
+            opacity: [0.08, 0.16, 0.08],
             scale: [1, 1.12, 1],
           }}
           transition={{
@@ -61,27 +56,25 @@ export default function VideoShowcase({
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="
-            absolute left-1/2 top-1/2
-            h-[420px] w-[420px] -translate-x-1/2
-            -translate-y-1/2 rounded-full
-            bg-[#007F83]/20 blur-[100px]
-            dark:bg-[#007F83]/25
-            sm:h-[600px] sm:w-[600px]
-          "
+          className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#230958]/10 blur-[110px] sm:h-[600px] sm:w-[600px]"
         />
 
-        <div
-          className="
-            absolute inset-0
-            bg-[radial-gradient(circle_at_center,transparent_10%,rgba(255,255,255,0.5)_100%)]
-            dark:bg-[radial-gradient(circle_at_center,transparent_10%,rgba(10,10,10,0.8)_100%)]
-          "
+        <motion.div
+          animate={{
+            opacity: [0.04, 0.1, 0.04],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -right-40 top-10 h-[350px] w-[350px] rounded-full bg-[#DF583E]/10 blur-[120px]"
         />
       </div>
 
       <div className="mx-auto w-full max-w-6xl">
-        {/* Section heading */}
+
+        {/* SECTION HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
           animate={
@@ -92,46 +85,35 @@ export default function VideoShowcase({
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mx-auto mb-8 max-w-3xl text-center sm:mb-10"
         >
-          <div
-            className="
-              mb-4 inline-flex items-center gap-2
-              rounded-full border border-[#007F83]/20
-              bg-[#007F83]/5 px-4 py-2
-              dark:border-[#20BFC2]/20
-              dark:bg-[#007F83]/10
-            "
-          >
+          {/* EYEBROW */}
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#230958]/15 bg-[#F0ECF8] px-4 py-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#20BFC2] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#007F83] dark:bg-[#20BFC2]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#DF583E] opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#DF583E]" />
             </span>
 
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#007F83] dark:text-[#20BFC2] sm:text-xs">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#230958] sm:text-xs">
               Inside the Growth Engine
             </span>
           </div>
 
-          <h2
-            className="
-              text-3xl font-black tracking-tight
-              text-neutral-950 sm:text-4xl
-              md:text-5xl dark:text-white
-            "
-          >
+          {/* HEADING */}
+          <h2 className="text-3xl font-black tracking-tight text-[#230958] sm:text-4xl md:text-5xl">
             See How We Turn{" "}
-            <span className="text-[#007F83] dark:text-[#20BFC2]">
+            <span className="text-[#DF583E]">
               Leads Into Deals.
             </span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-neutral-600 dark:text-neutral-400 sm:text-base sm:leading-8">
+          {/* DESCRIPTION */}
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#51465C] sm:text-base sm:leading-8">
             Discover how our AI-powered appointment setting engine helps
             B2B teams connect with qualified prospects and build a stronger
             sales pipeline.
           </p>
         </motion.div>
 
-        {/* Cinematic video frame */}
+        {/* CINEMATIC VIDEO FRAME */}
         <motion.div
           initial={{ opacity: 0, y: 38, scale: 0.97 }}
           animate={
@@ -146,63 +128,39 @@ export default function VideoShowcase({
           }}
           className="group relative"
         >
-          {/* Animated outer glow */}
+          {/* ANIMATED OUTER GLOW */}
           <motion.div
             aria-hidden="true"
             animate={{
-              opacity: [0.45, 0.8, 0.45],
+              opacity: [0.4, 0.75, 0.4],
             }}
             transition={{
               duration: 4,
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="
-              pointer-events-none absolute -inset-[2px]
-              rounded-[22px] bg-gradient-to-r
-              from-[#007F83] via-[#20BFC2] to-[#E8FF00]
-              blur-[2px] sm:-inset-[3px]
-              sm:rounded-[30px]
-            "
+            className="pointer-events-none absolute -inset-[2px] rounded-[22px] bg-gradient-to-r from-[#230958] via-[#DF583E] to-[#230958] blur-[3px] sm:-inset-[3px] sm:rounded-[30px]"
           />
 
-          <div
-            className="
-              relative overflow-hidden rounded-[20px]
-              border border-neutral-200/70
-              bg-neutral-100 shadow-2xl
-              shadow-[#007F83]/10
-              dark:border-white/10 dark:bg-[#111]
-              dark:shadow-black/40
-              sm:rounded-[28px]
-            "
-          >
-            {/* Browser-style top bar */}
-            <div
-              className="
-                flex h-10 items-center justify-between
-                border-b border-neutral-200/80
-                bg-white/90 px-3
-                dark:border-white/[0.08]
-                dark:bg-[#111]/95
-                sm:h-12 sm:px-5
-              "
-            >
+          <div className="relative overflow-hidden rounded-[20px] border border-[#230958]/15 bg-[#230958] shadow-2xl shadow-[#230958]/15 sm:rounded-[28px]">
+
+            {/* BROWSER STYLE TOP BAR */}
+            <div className="flex h-10 items-center justify-between border-b border-white/10 bg-[#230958] px-3 sm:h-12 sm:px-5">
               <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-red-400" />
-                <span className="h-2 w-2 rounded-full bg-yellow-400" />
-                <span className="h-2 w-2 rounded-full bg-green-400" />
+                <span className="h-2 w-2 rounded-full bg-[#DF583E]" />
+                <span className="h-2 w-2 rounded-full bg-[#E9B65D]" />
+                <span className="h-2 w-2 rounded-full bg-[#A9C78B]" />
               </div>
 
-              <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-neutral-500 sm:text-xs">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70 sm:text-xs">
                 LeadXDeal · Growth in Action
               </span>
 
-              <span className="h-2 w-2 rounded-full bg-[#20BFC2] shadow-[0_0_10px_#20BFC2]" />
+              <span className="h-2 w-2 rounded-full bg-[#DF583E] shadow-[0_0_10px_rgba(223,88,62,0.7)]" />
             </div>
 
-            {/* Responsive 16:9 video */}
-            <div className="relative aspect-video w-full overflow-hidden bg-[#071111]">
+            {/* RESPONSIVE VIDEO */}
+            <div className="relative aspect-video w-full overflow-hidden bg-[#17131D]">
               <video
                 ref={videoRef}
                 src={src}
@@ -214,28 +172,16 @@ export default function VideoShowcase({
                 onPause={() => setIsPlaying(false)}
                 onEnded={() => setIsPlaying(false)}
                 aria-label="LeadXDeal growth engine video"
-                className="
-                  absolute inset-0 h-full w-full
-                  object-contain
-                "
+                className="absolute inset-0 h-full w-full object-contain"
               />
 
-              {/* Custom play overlay, shown before playback */}
+              {/* CUSTOM PLAY OVERLAY */}
               {!isPlaying && (
                 <button
                   type="button"
                   onClick={handlePlay}
                   aria-label="Play LeadXDeal video"
-                  className="
-                    absolute inset-0 z-10 flex items-center
-                    justify-center bg-black/15
-                    transition-colors duration-300
-                    hover:bg-black/25
-                    focus-visible:outline-none
-                    focus-visible:ring-2
-                    focus-visible:ring-inset
-                    focus-visible:ring-[#20BFC2]
-                  "
+                  className="absolute inset-0 z-10 flex items-center justify-center bg-black/15 transition-colors duration-300 hover:bg-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DF583E]"
                 >
                   <motion.span
                     initial={{ scale: 0.85, opacity: 0 }}
@@ -243,14 +189,7 @@ export default function VideoShowcase({
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.94 }}
                     transition={{ duration: 0.3 }}
-                    className="
-                      flex h-14 w-14 items-center
-                      justify-center rounded-full
-                      border border-white/50
-                      bg-[#E8FF00] text-black
-                      shadow-[0_0_45px_rgba(232,255,0,0.3)]
-                      sm:h-20 sm:w-20
-                    "
+                    className="flex h-14 w-14 items-center justify-center rounded-full border border-white/50 bg-[#DF583E] text-white shadow-[0_0_45px_rgba(223,88,62,0.35)] sm:h-20 sm:w-20"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -267,7 +206,7 @@ export default function VideoShowcase({
           </div>
         </motion.div>
 
-        {/* Supporting footer */}
+        {/* SUPPORTING FOOTER */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={
@@ -276,30 +215,24 @@ export default function VideoShowcase({
               : { opacity: 0, y: 12 }
           }
           transition={{ duration: 0.7, delay: 0.45 }}
-          className="
-            mt-6 flex flex-wrap items-center
-            justify-center gap-x-5 gap-y-3
-            text-center text-[10px] font-semibold
-            uppercase tracking-[0.12em]
-            text-neutral-500 dark:text-neutral-400
-            sm:gap-x-8 sm:text-xs
-          "
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-[#51465C] sm:gap-x-8 sm:text-xs"
         >
           <span className="flex items-center gap-2">
-            <span className="text-[#007F83] dark:text-[#20BFC2]">✓</span>
+            <span className="text-[#DF583E]">✓</span>
             Exclusive leads
           </span>
 
           <span className="flex items-center gap-2">
-            <span className="text-[#007F83] dark:text-[#20BFC2]">✓</span>
+            <span className="text-[#DF583E]">✓</span>
             Qualified appointments
           </span>
 
           <span className="flex items-center gap-2">
-            <span className="text-[#007F83] dark:text-[#20BFC2]">✓</span>
+            <span className="text-[#DF583E]">✓</span>
             Zero monthly retainer
           </span>
         </motion.div>
+
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -7,6 +8,11 @@ import Link from "next/link";
 import { Timeline } from "@/components/ui/timeline";
 import { Cover } from "./ui/cover";
 
+const PURPLE = "#230958";
+const CORAL = "#E65740";
+const PEACH = "#FBEDEA";
+const LAVENDER = "#F0ECF8";
+
 export function TimelineDemo() {
   const data = [
     {
@@ -14,15 +20,15 @@ export function TimelineDemo() {
       content: (
         <div>
           <div className="mb-8">
-            <div className="mb-3 inline-flex items-center rounded-full border border-[#E8FF00]/20 bg-[#E8FF00]/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#7f9200] dark:text-[#E8FF00]">
+            <div className="mb-3 inline-flex items-center rounded-full border border-[#E65740]/25 bg-[#FBEDEA] px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#E65740]">
               Define → Target
             </div>
 
-            <h3 className="mb-4 text-2xl font-black tracking-tight text-neutral-950 dark:text-white md:text-4xl">
+            <h3 className="mb-4 text-2xl font-black tracking-tight text-[#230958] dark:text-white md:text-4xl">
               We Find Every Decision-Maker in Your Market
             </h3>
 
-            <p className="text-base leading-7 text-neutral-600 dark:text-neutral-400 md:text-lg md:leading-8">
+            <p className="text-base leading-7 text-[#51465C] dark:text-neutral-300 md:text-lg md:leading-8">
               We start with your Ideal Customer Profile and build a precise
               picture of who buys, why, and how to reach them. Using LinkedIn
               Sales Navigator, Apollo.io, ZoomInfo, Clay and deep manual
@@ -39,11 +45,11 @@ export function TimelineDemo() {
               },
               {
                 step: "Target",
-                text: "Targeted prospect lists of decision-makers and buying stakeholders.",
+                text: "Build targeted prospect lists of decision-makers and buying stakeholders.",
               },
               {
                 step: "Verify",
-                text: "Every email and profile so outreach reaches real, relevant people.",
+                text: "Verify every email and profile so outreach reaches real, relevant people.",
               },
             ].map((item, index) => (
               <motion.div
@@ -58,17 +64,16 @@ export function TimelineDemo() {
                 className="
                   group flex items-start gap-4
                   rounded-xl
-                  border border-neutral-200
-                  bg-neutral-50/70
+                  border border-[#230958]/10
+                  bg-[#F0ECF8]/70
                   p-4
                   transition-all duration-300
                   hover:-translate-y-0.5
-                  hover:border-[#E8FF00]/50
-                  hover:bg-[#E8FF00]/5
+                  hover:border-[#E65740]/50
+                  hover:bg-[#FBEDEA]
                   dark:border-white/[0.08]
                   dark:bg-white/[0.025]
-                  dark:hover:border-[#E8FF00]/30
-                  dark:hover:bg-[#E8FF00]/[0.03]
+                  dark:hover:border-[#E65740]/30
                 "
               >
                 <span
@@ -76,20 +81,20 @@ export function TimelineDemo() {
                     flex h-8 w-8 shrink-0
                     items-center justify-center
                     rounded-lg
-                    bg-[#E8FF00]
+                    bg-[#E65740]
                     text-xs font-black
-                    text-black
-                    shadow-[0_0_15px_rgba(232,255,0,0.15)]
+                    text-white
+                    shadow-[0_0_15px_rgba(230,87,64,0.15)]
                   "
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <div>
-                  <p className="font-bold text-neutral-900 dark:text-white">
+                  <p className="font-bold text-[#230958] dark:text-white">
                     {item.step}
                   </p>
-                  <p className="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                  <p className="mt-1 text-sm leading-6 text-[#51465C] dark:text-neutral-400">
                     {item.text}
                   </p>
                 </div>
@@ -97,7 +102,7 @@ export function TimelineDemo() {
             ))}
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/10">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#230958]/10 dark:border-white/10">
             <img
               src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=85"
               alt="Sales team researching and analysing prospects"
@@ -119,7 +124,7 @@ export function TimelineDemo() {
             />
 
             <div className="absolute bottom-5 left-5 right-5">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E8FF00]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF8069]">
                 Research Engine
               </p>
               <p className="mt-1 text-lg font-bold text-white">
@@ -136,15 +141,15 @@ export function TimelineDemo() {
       content: (
         <div>
           <div className="mb-8">
-            <div className="mb-3 inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-blue-600 dark:text-blue-400">
+            <div className="mb-3 inline-flex items-center rounded-full border border-[#230958]/20 bg-[#F0ECF8] px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#230958]">
               Engage
             </div>
 
-            <h3 className="mb-4 text-2xl font-black tracking-tight text-neutral-950 dark:text-white md:text-4xl">
+            <h3 className="mb-4 text-2xl font-black tracking-tight text-[#230958] dark:text-white md:text-4xl">
               We Launch Multi-Channel Campaigns
             </h3>
 
-            <p className="text-base leading-7 text-neutral-600 dark:text-neutral-400 md:text-lg md:leading-8">
+            <p className="text-base leading-7 text-[#51465C] dark:text-neutral-300 md:text-lg md:leading-8">
               We set up the full outreach infrastructure and launch
               personalised campaigns across LinkedIn, email and phone. Using
               several channels together means prospects meet your message
@@ -158,12 +163,12 @@ export function TimelineDemo() {
               {
                 number: "01",
                 title: "LinkedIn",
-                text: "AI-powered LinkedIn outreach built around your ICP.",
+                text: "AI-powered LinkedIn outreach and automated email sequences.",
               },
               {
                 number: "02",
                 title: "Email",
-                text: "Personalised sequences designed around relevant pain points.",
+                text: "Personalised sequences built around your prospects' pain points.",
               },
               {
                 number: "03",
@@ -183,14 +188,14 @@ export function TimelineDemo() {
                 whileHover={{ y: -5 }}
                 className="
                   rounded-2xl
-                  border border-neutral-200
+                  border border-[#230958]/10
                   bg-white
                   p-5
                   transition-shadow duration-300
-                  hover:shadow-[0_15px_40px_rgba(0,0,0,0.07)]
+                  hover:border-[#E65740]/40
+                  hover:shadow-[0_15px_40px_rgba(35,9,88,0.07)]
                   dark:border-white/[0.08]
                   dark:bg-white/[0.025]
-                  dark:hover:shadow-[0_15px_40px_rgba(0,0,0,0.25)]
                 "
               >
                 <div className="mb-5 flex items-center justify-between">
@@ -199,32 +204,31 @@ export function TimelineDemo() {
                       flex h-9 w-9
                       items-center justify-center
                       rounded-lg
-                      bg-blue-500/10
+                      bg-[#E65740]/10
                       text-xs font-black
-                      text-blue-600
-                      dark:text-blue-400
+                      text-[#E65740]
                     "
                   >
                     {item.number}
                   </span>
 
-                  <span className="h-px flex-1 bg-neutral-200 mx-3 dark:bg-white/10" />
+                  <span className="mx-3 h-px flex-1 bg-[#230958]/15 dark:bg-white/10" />
 
-                  <span className="h-2 w-2 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                  <span className="h-2 w-2 rounded-full bg-[#E65740] shadow-[0_0_10px_rgba(230,87,64,0.5)]" />
                 </div>
 
-                <h4 className="text-lg font-bold text-neutral-950 dark:text-white">
+                <h4 className="text-lg font-bold text-[#230958] dark:text-white">
                   {item.title}
                 </h4>
 
-                <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                <p className="mt-2 text-sm leading-6 text-[#51465C] dark:text-neutral-400">
                   {item.text}
                 </p>
               </motion.div>
             ))}
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/10">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#230958]/10 dark:border-white/10">
             <img
               src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&q=85"
               alt="Team collaborating on a multi-channel sales campaign"
@@ -246,7 +250,7 @@ export function TimelineDemo() {
             />
 
             <div className="absolute bottom-5 left-5 right-5">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-400">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF8069]">
                 Outreach Engine
               </p>
               <p className="mt-1 text-lg font-bold text-white">
@@ -258,14 +262,14 @@ export function TimelineDemo() {
           <div
             className="
               mt-6 rounded-2xl
-              border border-blue-500/20
-              bg-blue-500/[0.04]
+              border border-[#230958]/15
+              bg-[#F0ECF8]
               p-5
-              dark:bg-blue-500/[0.035]
+              dark:bg-white/[0.035]
             "
           >
-            <p className="text-sm leading-6 text-neutral-600 dark:text-neutral-300">
-              <span className="font-bold text-neutral-950 dark:text-white">
+            <p className="text-sm leading-6 text-[#51465C] dark:text-neutral-300">
+              <span className="font-bold text-[#230958] dark:text-white">
                 The goal:
               </span>{" "}
               personalised messaging built around the prospect's actual pain
@@ -281,15 +285,15 @@ export function TimelineDemo() {
       content: (
         <div>
           <div className="mb-8">
-            <div className="mb-3 inline-flex items-center rounded-full border border-[#E8FF00]/20 bg-[#E8FF00]/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#7f9200] dark:text-[#E8FF00]">
+            <div className="mb-3 inline-flex items-center rounded-full border border-[#E65740]/25 bg-[#FBEDEA] px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#E65740]">
               Qualify → Book → Optimise
             </div>
 
-            <h3 className="mb-4 text-2xl font-black tracking-tight text-neutral-950 dark:text-white md:text-4xl">
+            <h3 className="mb-4 text-2xl font-black tracking-tight text-[#230958] dark:text-white md:text-4xl">
               We Qualify & Book Meetings
             </h3>
 
-            <p className="text-base leading-7 text-neutral-600 dark:text-neutral-400 md:text-lg md:leading-8">
+            <p className="text-base leading-7 text-[#51465C] dark:text-neutral-300 md:text-lg md:leading-8">
               Every reply is handled by a person, not left to a bot. We manage
               objections and follow-ups, qualify each prospect against the
               six-point framework, and book them directly into your calendar
@@ -306,7 +310,7 @@ export function TimelineDemo() {
               },
               {
                 step: "Book",
-                text: "Meetings booked directly into your calendar with CRM and calendar automation.",
+                text: "Meetings booked directly into your calendar, with CRM and calendar automation.",
               },
               {
                 step: "Optimise",
@@ -325,17 +329,16 @@ export function TimelineDemo() {
                 className="
                   group flex items-start gap-4
                   rounded-xl
-                  border border-neutral-200
-                  bg-neutral-50/70
+                  border border-[#230958]/10
+                  bg-[#F0ECF8]/70
                   p-4
                   transition-all duration-300
                   hover:-translate-y-0.5
-                  hover:border-[#E8FF00]/50
-                  hover:bg-[#E8FF00]/5
+                  hover:border-[#E65740]/50
+                  hover:bg-[#FBEDEA]
                   dark:border-white/[0.08]
                   dark:bg-white/[0.025]
-                  dark:hover:border-[#E8FF00]/30
-                  dark:hover:bg-[#E8FF00]/[0.03]
+                  dark:hover:border-[#E65740]/30
                 "
               >
                 <span
@@ -343,21 +346,21 @@ export function TimelineDemo() {
                     flex h-8 w-8 shrink-0
                     items-center justify-center
                     rounded-lg
-                    bg-[#E8FF00]
+                    bg-[#E65740]
                     text-xs font-black
-                    text-black
-                    shadow-[0_0_15px_rgba(232,255,0,0.15)]
+                    text-white
+                    shadow-[0_0_15px_rgba(230,87,64,0.15)]
                   "
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <div>
-                  <p className="font-bold text-neutral-900 dark:text-white">
+                  <p className="font-bold text-[#230958] dark:text-white">
                     {item.step}
                   </p>
 
-                  <p className="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                  <p className="mt-1 text-sm leading-6 text-[#51465C] dark:text-neutral-400">
                     {item.text}
                   </p>
                 </div>
@@ -365,7 +368,7 @@ export function TimelineDemo() {
             ))}
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/10">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#230958]/10 dark:border-white/10">
             <img
               src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1600&q=85"
               alt="Sales professionals discussing qualified business meetings"
@@ -387,7 +390,7 @@ export function TimelineDemo() {
             />
 
             <div className="absolute bottom-5 left-5 right-5">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E8FF00]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF8069]">
                 Delivery Engine
               </p>
 
@@ -406,10 +409,10 @@ export function TimelineDemo() {
             className="
               relative mt-8 overflow-hidden
               rounded-2xl
-              border border-[#E8FF00]/20
-              bg-[#E8FF00]/[0.045]
+              border border-[#E65740]/20
+              bg-[#FBEDEA]
               p-6 text-center
-              dark:bg-[#E8FF00]/[0.035]
+              dark:bg-white/[0.035]
               md:p-8
             "
           >
@@ -420,23 +423,22 @@ export function TimelineDemo() {
                 h-32 w-64
                 -translate-x-1/2
                 rounded-full
-                bg-[#E8FF00]/10
+                bg-[#E65740]/10
                 blur-[60px]
               "
             />
 
-            <p className="relative text-2xl font-black tracking-tight text-neutral-950 dark:text-white md:text-3xl">
+            <p className="relative text-2xl font-black tracking-tight text-[#230958] dark:text-white md:text-3xl">
               You show up.
-              <span className="text-[#7f9200] dark:text-[#E8FF00]">
+              <span className="text-[#E65740]">
                 {" "}
                 Close the deal.
               </span>
               <br />
-              <span className="text-neutral-500 dark:text-neutral-400">
+              <span className="text-[#51465C] dark:text-neutral-400">
                 Get paid.
               </span>
             </p>
-
 
             <a
               href={`https://wa.me/917483266259?text=${encodeURIComponent(
@@ -446,19 +448,19 @@ export function TimelineDemo() {
               rel="noopener noreferrer"
               aria-label="Start getting qualified sales meetings on WhatsApp"
               className="
-    relative mt-6
-    inline-flex items-center gap-2
-    rounded-full
-    bg-[#E8FF00]
-    px-6 py-3
-    text-sm font-black
-    text-black
-    shadow-[0_0_30px_rgba(232,255,0,0.2)]
-    transition-all duration-300
-    hover:-translate-y-1
-    hover:bg-[#dfff00]
-    hover:shadow-[0_0_45px_rgba(232,255,0,0.4)]
-  "
+                relative mt-6
+                inline-flex items-center gap-2
+                rounded-full
+                bg-[#E65740]
+                px-6 py-3
+                text-sm font-black
+                text-white
+                shadow-[0_0_30px_rgba(230,87,64,0.2)]
+                transition-all duration-300
+                hover:-translate-y-1
+                hover:bg-[#CF4935]
+                hover:shadow-[0_0_45px_rgba(230,87,64,0.3)]
+              "
             >
               Start Getting Meetings
 
@@ -470,7 +472,6 @@ export function TimelineDemo() {
                 →
               </motion.span>
             </a>
-
           </motion.div>
         </div>
       ),
@@ -483,7 +484,7 @@ export function TimelineDemo() {
       className="
         relative w-full overflow-hidden
         bg-white py-20
-        dark:bg-[#0a0a0a]
+        dark:bg-[#17083B]
         md:py-28
       "
     >
@@ -493,8 +494,8 @@ export function TimelineDemo() {
           className="absolute inset-0 opacity-[0.025] dark:opacity-[0.035]"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(0,0,0,0.8) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0,0,0,0.8) 1px, transparent 1px)
+              linear-gradient(rgba(35,9,88,0.8) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(35,9,88,0.8) 1px, transparent 1px)
             `,
             backgroundSize: "48px 48px",
           }}
@@ -516,7 +517,7 @@ export function TimelineDemo() {
             h-[550px] w-[550px]
             -translate-x-1/2
             rounded-full
-            bg-[#E8FF00]/[0.045]
+            bg-[#E65740]/[0.055]
             blur-[130px]
           "
         />
@@ -535,14 +536,15 @@ export function TimelineDemo() {
             absolute right-[-180px] top-[45%]
             h-[450px] w-[450px]
             rounded-full
-            bg-blue-500/[0.04]
+            bg-[#230958]/[0.06]
             blur-[120px]
           "
         />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Section heading */}
+
+            {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -554,33 +556,32 @@ export function TimelineDemo() {
             className="
               mb-5 inline-flex items-center gap-2
               rounded-full
-              border border-neutral-200
-              bg-white/80
+              border border-[#230958]/15
+              bg-[#F0ECF8]
               px-4 py-2
               text-xs font-bold uppercase
               tracking-[0.2em]
-              text-neutral-600
+              text-[#230958]
               backdrop-blur-md
               dark:border-white/10
               dark:bg-white/[0.035]
-              dark:text-neutral-300
+              dark:text-white
             "
           >
             <span
               className="
                 h-2 w-2 rounded-full
-                bg-[#E8FF00]
-                shadow-[0_0_12px_rgba(232,255,0,0.9)]
+                bg-[#E65740]
+                shadow-[0_0_12px_rgba(230,87,64,0.7)]
               "
             />
             Our Process
           </div>
-
-          <h2
+  <h2
             className="
               text-4xl font-black
               tracking-[-0.045em]
-              text-neutral-950
+              text-[#230958]
               sm:text-5xl
               md:text-6xl
               dark:text-white
@@ -588,7 +589,7 @@ export function TimelineDemo() {
           >
             How It{" "}
             <Cover>
-              <span className="text-[#E8FF00]">Works</span>
+              <span className="text-[#E65740]">Works</span>
             </Cover>
           </h2>
 
@@ -597,23 +598,23 @@ export function TimelineDemo() {
               mx-auto mt-5
               max-w-3xl
               text-base leading-7
-              text-neutral-500
+              text-[#51465C]
               sm:text-lg sm:leading-8
               dark:text-neutral-400
             "
           >
             From target market to booked meeting in{" "}
-            <span className="font-bold text-neutral-900 dark:text-white">
+            <span className="font-bold text-[#230958] dark:text-white">
               3 simple engines
             </span>
             , running through our{" "}
-            <span className="font-bold text-[#7f9200] dark:text-[#E8FF00]">
+            <span className="font-bold text-[#E65740]">
               6-step process
             </span>
             :
-            <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+            <span className="font-semibold text-[#51465C] dark:text-neutral-300">
               {" "}
-              Define → Target → Engage → Qualify → Book → Optimise
+Define → Target → Engage → Qualify → Book → Optimise
             </span>
             .
           </p>
@@ -625,3 +626,4 @@ export function TimelineDemo() {
     </section>
   );
 }
+

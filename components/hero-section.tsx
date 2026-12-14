@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -5,7 +6,14 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { HoverBorderGradient } from "./ui/hover-border-gradient";
-import { ArrowRight, Check, Target, Zap, TrendingUp, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Target,
+  Zap,
+  TrendingUp,
+} from "lucide-react";
+import Image from "next/image";
 
 const PURPLE = "#230958";
 const CORAL = "#DF583E";
@@ -91,42 +99,47 @@ Looking forward to hearing from you. Thank you!`
   );
 
   return (
-    <main className="relative w-full overflow-hidden bg-[#230958] text-white">
+    <main className="relative w-full overflow-hidden bg-white text-white">
 
-      {/* BACKGROUND EFFECTS */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{
-            x: [0, 70, -30, 0],
-            y: [0, 25, -15, 0],
-            scale: [1, 1.12, 0.95, 1],
-          }}
-          transition={{
-            duration: 16,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -top-[320px] left-[15%] h-[650px] w-[650px] rounded-full bg-[#DF583E]/[0.035] blur-[140px]"
-        />
+      {/* ROUNDED HERO CONTAINER */}
+      <section className="relative z-10 mx-3 mt-3 overflow-hidden rounded-[2rem] bg-[#230958] shadow-[0_20px_60px_rgba(35,9,88,0.12)] sm:mx-5 sm:mt-5 sm:rounded-[2.5rem] lg:mx-8 lg:rounded-[3rem]">
 
-        <motion.div
-          animate={{
-            x: [0, -60, 30, 0],
-            y: [0, 40, -20, 0],
-            scale: [1, 1.1, 0.95, 1],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute right-[-260px] top-[20%] h-[550px] w-[550px] rounded-full bg-[#FFFFFF]/[0.025] blur-[130px]"
-        />
-      </div>
+        {/* BACKGROUND EFFECTS */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+          <motion.div
+            animate={{
+              x: [0, 70, -30, 0],
+              y: [0, 25, -15, 0],
+              scale: [1, 1.12, 0.95, 1],
+            }}
+            transition={{
+              duration: 16,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute -top-[320px] left-[15%] h-[650px] w-[650px] rounded-full bg-[#DF583E]/[0.055] blur-[140px]"
+          />
 
-      {/* HERO */}
-      <section className="relative z-10 w-full">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-20 pt-24 text-center sm:px-8 sm:pt-28 lg:items-start lg:px-14 lg:pb-24 lg:pt-32 lg:text-left xl:px-20">
+          <motion.div
+            animate={{
+              x: [0, -60, 30, 0],
+              y: [0, 40, -20, 0],
+              scale: [1, 1.1, 0.95, 1],
+            }}
+            transition={{
+              duration: 14,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute right-[-260px] top-[20%] h-[550px] w-[550px] rounded-full bg-white/[0.035] blur-[130px]"
+          />
+
+          {/* Subtle decorative gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/[0.025] via-transparent to-[#DF583E]/[0.035]" />
+        </div>
+
+        {/* HERO CONTENT */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-20 pt-24 text-center sm:px-8 sm:pt-28 lg:items-start lg:px-14 lg:pb-24 lg:pt-32 lg:text-left xl:px-20">
 
           {/* BRAND */}
           <motion.div
@@ -136,9 +149,15 @@ Looking forward to hearing from you. Thank you!`
             className="mb-10"
           >
             <div className="inline-flex items-center gap-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-md bg-[#DF583E] sm:h-16 sm:w-16">
-                <Target className="h-8 w-8 text-[#230958]" />
-              </div>
+              <div className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl bg-[#DF583E] shadow-lg shadow-black/10 sm:h-16 sm:w-16">
+  <Image
+    src="/images/leadx.png"
+    alt="LeadXDeal"
+    fill
+    priority
+    className="object-contain p-2"
+  />
+</div>
 
               <span className="text-3xl font-black tracking-tight text-white sm:text-4xl">
                 LEAD<span className="text-[#DF583E]">X</span>DEAL
@@ -260,8 +279,8 @@ Looking forward to hearing from you. Thank you!`
             <HoverBorderGradient
               as={Link}
               href="/book-a-call"
-              containerClassName="rounded-md w-full sm:w-1/2"
-              className="group relative flex min-h-[60px] w-full items-center justify-center gap-2 overflow-hidden rounded-md bg-[#DF583E] px-6 py-4 text-sm font-black text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#E96B52] sm:text-base"
+              containerClassName="rounded-xl w-full sm:w-1/2"
+              className="group relative flex min-h-[60px] w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#DF583E] px-6 py-4 text-sm font-black text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#E96B52] sm:text-base"
               duration={1}
               clockwise={true}
             >
@@ -289,7 +308,7 @@ Looking forward to hearing from you. Thank you!`
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Check market availability on WhatsApp"
-              className="group flex min-h-[60px] w-full items-center justify-center gap-2 rounded-md bg-white px-6 py-4 text-sm font-black text-[#230958] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F0ECF8] sm:w-1/2 sm:text-base"
+              className="group flex min-h-[60px] w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-sm font-black text-[#230958] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F0ECF8] sm:w-1/2 sm:text-base"
             >
               <span>See If My Market Is Available</span>
 
@@ -327,12 +346,11 @@ Looking forward to hearing from you. Thank you!`
               <TrendingUp className="h-5 w-5" />
             </div>
           </motion.div>
-
         </div>
       </section>
 
       {/* STATS SECTION */}
-      <section className="relative z-10 border-t-[12px] border-white bg-white py-5">
+      <section className="relative z-10 bg-white px-3 pb-2 pt-6 sm:px-5 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -340,15 +358,15 @@ Looking forward to hearing from you. Thank you!`
           transition={{ duration: 0.9 }}
           className="mx-auto w-full max-w-[1440px]"
         >
-          <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
                 whileHover={{ y: -3 }}
-                className={`relative flex min-h-[135px] flex-col items-center justify-center border-t-[9px] bg-[#F0ECF8] px-3 py-5 text-center transition-all duration-300 hover:bg-[#E7DFF5] sm:px-5 ${
+                className={`relative flex min-h-[135px] flex-col items-center justify-center rounded-2xl border border-[#E5DDF0] border-t-[6px] bg-[#F0ECF8] px-3 py-5 text-center transition-all duration-300 hover:bg-[#E7DFF5] sm:px-5 ${
                   index % 2 === 0
-                    ? "border-[#DF583E]"
-                    : "border-[#230958]"
+                    ? "border-t-[#DF583E]"
+                    : "border-t-[#230958]"
                 }`}
               >
                 <div
@@ -371,7 +389,7 @@ Looking forward to hearing from you. Thank you!`
       </section>
 
       {/* INDUSTRIES */}
-      <section className="relative z-10 bg-white px-5 pb-14 pt-6 sm:px-8">
+      <section className="relative z-10 bg-white px-5 pb-14 pt-8 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

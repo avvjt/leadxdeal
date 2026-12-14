@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -30,6 +31,7 @@ export const HeroHeader = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
 
     return () => window.removeEventListener("scroll", handleScroll);
@@ -74,18 +76,18 @@ export const HeroHeader = () => {
       >
         <div
           className={cn(
-            "mx-auto mt-2 max-w-6xl px-6 transition-all duration-300 lg:px-12",
+            "mx-auto mt-2 max-w-7xl rounded-2xl border border-transparent px-6 transition-all duration-300 lg:px-10",
             isScrolled &&
-              "max-w-4xl rounded-2xl border border-black/10 bg-background/70 backdrop-blur-xl lg:px-5 dark:border-white/10"
+              "max-w-6xl border-[#E5DDF0] bg-white/95 shadow-[0_8px_30px_rgba(35,9,88,0.06)] backdrop-blur-xl lg:px-8"
           )}
         >
-          <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
+          <div className="relative flex flex-wrap items-center justify-between gap-6 py-2.5 lg:gap-0 lg:py-3">
             {/* Logo + Mobile menu */}
-            <div className="flex w-full justify-between lg:w-auto">
+            <div className="flex w-full items-center justify-between lg:w-auto">
               <Link
                 href="/"
                 aria-label="LeadXDeal home"
-                className="flex items-center space-x-2"
+                className="flex items-center"
                 onClick={handleMenuItemClick}
               >
                 <Logo />
@@ -95,7 +97,7 @@ export const HeroHeader = () => {
                 onClick={() => setMenuState(!menuState)}
                 aria-label={menuState ? "Close Menu" : "Open Menu"}
                 aria-expanded={menuState}
-                className="relative z-20 -m-2.5 -mr-4 block cursor-pointer p-2.5 lg:hidden"
+                className="relative z-20 -m-2.5 -mr-4 block cursor-pointer rounded-xl p-2.5 text-[#230958] transition-colors hover:bg-[#F0ECF8] hover:text-[#E65740] lg:hidden"
               >
                 <Menu
                   className={cn(
@@ -119,23 +121,26 @@ export const HeroHeader = () => {
 
             {/* Desktop navigation */}
             <div className="absolute inset-0 m-auto hidden size-fit lg:block">
-              <ul className="flex gap-8 text-sm">
+              <ul className="flex items-center gap-8 text-sm">
                 {menuItems.map((item) => (
                   <li key={item.name}>
                     <Link
                       href={item.href}
                       onClick={handleMenuItemClick}
                       className={cn(
-                        "group relative block text-muted-foreground duration-150 hover:text-accent-foreground",
-                        isActive(item.href) &&
-                          "font-medium text-accent-foreground"
+                        "group relative block font-medium text-[#625A75] transition-colors duration-200 hover:text-[#E65740]",
+                        isActive(item.href) && "font-bold text-[#230958]"
                       )}
                     >
                       <span className="relative inline-block">
                         {item.name}
 
                         {!isActive(item.href) && (
-                          <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-current transition-all duration-300 group-hover:w-full" />
+                          <span className="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-[#E65740] transition-all duration-300 group-hover:w-full" />
+                        )}
+
+                        {isActive(item.href) && (
+                          <span className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-[#E65740]" />
                         )}
                       </span>
                     </Link>
@@ -147,31 +152,30 @@ export const HeroHeader = () => {
             {/* Actions */}
             <div
               className={cn(
-                "mb-6 hidden w-full flex-wrap items-center justify-end rounded-3xl border bg-background p-6 shadow-2xl shadow-zinc-300/20",
+                "mb-6 hidden w-full flex-wrap items-center justify-end rounded-3xl border border-[#E5DDF0] bg-white p-6 shadow-[0_15px_40px_rgba(35,9,88,0.08)]",
                 "lg:m-0 lg:flex lg:w-fit lg:gap-5 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none",
-                menuState && "flex",
-                "dark:shadow-none"
+                menuState && "flex"
               )}
             >
               {/* Mobile navigation */}
               <div className="w-full lg:hidden">
-                <ul className="space-y-6 text-base">
+                <ul className="space-y-2 text-base">
                   {menuItems.map((item) => (
                     <li key={item.name}>
                       <Link
                         href={item.href}
                         onClick={handleMenuItemClick}
                         className={cn(
-                          "group relative block text-muted-foreground duration-150 hover:text-accent-foreground",
+                          "group flex items-center rounded-xl px-4 py-3 font-medium text-[#625A75] transition-all duration-200 hover:bg-[#F0ECF8] hover:text-[#E65740]",
                           isActive(item.href) &&
-                            "font-medium text-accent-foreground"
+                            "bg-[#F0ECF8] font-bold text-[#230958]"
                         )}
                       >
                         <span className="relative inline-block">
                           {item.name}
 
                           {!isActive(item.href) && (
-                            <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-current transition-all duration-300 group-hover:w-full" />
+                            <span className="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-[#E65740] transition-all duration-300 group-hover:w-full" />
                           )}
                         </span>
                       </Link>
@@ -185,11 +189,12 @@ export const HeroHeader = () => {
                 <HoverBorderGradient
                   containerClassName="rounded-full w-full sm:w-auto"
                   as="div"
-                  className="flex items-center justify-center gap-2 bg-black px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#E8FF00] dark:text-black"
+                  className="flex items-center justify-center gap-2 rounded-full bg-[#E65740] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D94B35]"
                 >
                   <Link
                     href="/book-a-call"
                     onClick={handleMenuItemClick}
+                    className="whitespace-nowrap"
                   >
                     Book a Free Strategy Call
                   </Link>

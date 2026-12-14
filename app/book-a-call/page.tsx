@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -39,44 +40,43 @@ const dockLinks = [
   {
     title: "X (Twitter)",
     icon: (
-      <IconBrandX className="h-full w-full text-neutral-500 transition-colors duration-300 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white" />
+      <IconBrandX className="h-full w-full text-[#817895] transition-colors duration-300 group-hover:text-[#230958]" />
     ),
     href: "https://x.com/leadxdeal",
   },
   {
     title: "Facebook",
     icon: (
-      <IconBrandFacebook className="h-full w-full text-neutral-500 transition-colors duration-300 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white" />
+      <IconBrandFacebook className="h-full w-full text-[#817895] transition-colors duration-300 group-hover:text-[#230958]" />
     ),
     href: "https://www.facebook.com/leadxdeal",
   },
   {
     title: "YouTube",
     icon: (
-      <IconBrandYoutube className="h-full w-full text-neutral-500 transition-colors duration-300 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white" />
+      <IconBrandYoutube className="h-full w-full text-[#817895] transition-colors duration-300 group-hover:text-[#230958]" />
     ),
     href: "https://www.youtube.com/@leadxdeal/videos",
   },
   {
     title: "Instagram",
     icon: (
-      <IconBrandInstagram className="h-full w-full text-neutral-500 transition-colors duration-300 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white" />
+      <IconBrandInstagram className="h-full w-full text-[#817895] transition-colors duration-300 group-hover:text-[#230958]" />
     ),
     href: "https://www.instagram.com/leadxdeal",
   },
 ];
 
 const trustPoints = [
-  "Free strategy call",
+  "One-month pilot",
   "Custom growth plan",
   "No obligation",
 ];
 
 const commercialPoints = [
-  "£900 one-time setup",
-  "£150 per qualified meeting",
-  "No retainers",
-  "No long-term contract",
+  "$300 one-month pilot",
+  "$300 credited if you continue",
+  "Custom monthly partnerships",
 ];
 
 export default function FooterSection() {
@@ -88,7 +88,7 @@ I'm interested in learning more about:
 • Exclusive B2B lead generation
 • Reaching the right decision-makers
 • BANT-qualified sales meetings
-• A growth strategy tailored to my business
+• Sales closing and revenue partnerships
 • Pricing, onboarding, and expected timelines
 
 My business details:
@@ -109,12 +109,12 @@ Thank you!`;
   )}`;
 
   return (
-    <footer className="relative overflow-hidden border-t border-neutral-200 bg-white text-neutral-950 dark:border-white/[0.07] dark:bg-[#070707] dark:text-white">
+    <footer className="relative overflow-hidden border-t border-[#E5DDF0] bg-white text-[#230958]">
       {/* BACKGROUND */}
-      <BackgroundBeamsWithCollision className="pointer-events-none absolute inset-0 z-0 opacity-30 dark:opacity-20" />
+      <BackgroundBeamsWithCollision className="pointer-events-none absolute inset-0 z-0 opacity-20" />
 
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {/* Lime glow */}
+        {/* Purple glow */}
         <motion.div
           animate={{
             x: [0, 80, -40, 0],
@@ -126,10 +126,10 @@ Thank you!`;
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute left-[5%] top-[-250px] h-[600px] w-[600px] rounded-full bg-[#E8FF00]/[0.045] blur-[150px]"
+          className="absolute left-[5%] top-[-250px] h-[600px] w-[600px] rounded-full bg-[#230958]/[0.07] blur-[150px]"
         />
 
-        {/* Blue glow */}
+        {/* Coral glow */}
         <motion.div
           animate={{
             x: [0, -60, 40, 0],
@@ -140,22 +140,22 @@ Thank you!`;
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute right-[-220px] bottom-[-250px] h-[550px] w-[550px] rounded-full bg-blue-500/[0.035] blur-[150px]"
+          className="absolute right-[-220px] bottom-[-250px] h-[550px] w-[550px] rounded-full bg-[#E65740]/[0.07] blur-[150px]"
         />
 
         {/* Subtle grid */}
         <div
-          className="absolute inset-0 opacity-[0.025] dark:opacity-[0.035]"
+          className="absolute inset-0 opacity-[0.025]"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(0,0,0,0.8) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0,0,0,0.8) 1px, transparent 1px)
+              linear-gradient(rgba(35,9,88,0.8) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(35,9,88,0.8) 1px, transparent 1px)
             `,
             backgroundSize: "52px 52px",
           }}
         />
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,transparent_10%,rgba(255,255,255,0.8)_80%)] dark:bg-[radial-gradient(circle_at_50%_0%,transparent_15%,rgba(0,0,0,0.8)_90%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,transparent_10%,rgba(255,255,255,0.85)_80%)]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
@@ -166,14 +166,14 @@ Thank you!`;
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="relative overflow-hidden rounded-[2rem] border border-neutral-200 bg-neutral-50 px-6 py-12 shadow-[0_25px_100px_rgba(0,0,0,0.06)] sm:px-10 sm:py-16 md:px-16 md:py-20 dark:border-white/[0.08] dark:bg-white/[0.025] dark:shadow-[0_25px_100px_rgba(0,0,0,0.35)]"
+            className="relative overflow-hidden rounded-[2rem] border border-[#E5DDF0] bg-[#F0ECF8] px-6 py-12 shadow-[0_25px_100px_rgba(35,9,88,0.08)] sm:px-10 sm:py-16 md:px-16 md:py-20"
           >
             {/* CTA glow */}
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-[#E8FF00]/[0.08] blur-[100px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-[#E65740]/[0.10] blur-[100px]" />
 
             {/* Decorative rings */}
-            <div className="pointer-events-none absolute -right-32 -top-32 h-64 w-64 rounded-full border border-[#E8FF00]/10" />
-            <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full border border-[#E8FF00]/10" />
+            <div className="pointer-events-none absolute -right-32 -top-32 h-64 w-64 rounded-full border border-[#E65740]/20" />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full border border-[#E65740]/20" />
 
             <div className="relative z-10 mx-auto max-w-4xl text-center">
               {/* Badge */}
@@ -182,22 +182,22 @@ Thank you!`;
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-500 shadow-sm dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-neutral-400"
+                className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E5DDF0] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#51476B] shadow-sm"
               >
-                <IconSparkles className="h-3.5 w-3.5 text-[#9cab00] dark:text-[#E8FF00]" />
+                <IconSparkles className="h-3.5 w-3.5 text-[#E65740]" />
                 Ready to grow your pipeline?
               </motion.div>
 
               {/* Heading */}
-              <h2 className="text-4xl font-black leading-[0.98] tracking-[-0.05em] text-neutral-950 sm:text-5xl md:text-6xl lg:text-7xl dark:text-white">
+              <h2 className="text-4xl font-black leading-[0.98] tracking-[-0.05em] text-[#230958] sm:text-5xl md:text-6xl lg:text-7xl">
                 Ready to build your{" "}
-                <span className="text-[#7f9200] dark:text-[#E8FF00]">
+                <span className="text-[#E65740]">
                   predictable pipeline?
                 </span>
               </h2>
 
               {/* Description */}
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-neutral-500 sm:text-base sm:leading-8 dark:text-neutral-400">
+              <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#625A75] sm:text-base sm:leading-8">
                 Book your free strategy call and discover exactly how we can
                 help fill your calendar with qualified, exclusive meetings.
               </p>
@@ -208,12 +208,12 @@ Thank you!`;
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Contact LeadXDeal on WhatsApp to discuss your free sales strategy"
-                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#E8FF00] px-7 py-4 text-sm font-black text-black shadow-[0_0_40px_rgba(232,255,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#dfff00] hover:shadow-[0_0_60px_rgba(232,255,0,0.28)]"
+                  aria-label="Contact LeadXDeal on WhatsApp to discuss your sales strategy"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#E65740] px-7 py-4 text-sm font-black text-white shadow-[0_0_40px_rgba(230,87,64,0.15)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#D94B35] hover:shadow-[0_0_60px_rgba(230,87,64,0.25)]"
                 >
-                  Book Your Free Strategy Call
+                  Discuss Your $300 Pilot
 
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1">
                     <IconArrowRight className="h-4 w-4" />
                   </span>
                 </a>
@@ -224,24 +224,24 @@ Thank you!`;
                 {trustPoints.map((point) => (
                   <div
                     key={point}
-                    className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 dark:text-neutral-500"
+                    className="flex items-center gap-1.5 text-xs font-medium text-[#625A75]"
                   >
-                    <IconCheck className="h-3.5 w-3.5 text-[#8d9d00] dark:text-[#E8FF00]" />
+                    <IconCheck className="h-3.5 w-3.5 text-[#E65740]" />
                     {point}
                   </div>
                 ))}
               </div>
 
               {/* Commercial model */}
-              <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-neutral-200 pt-7 dark:border-white/[0.07]">
+              <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-[#E5DDF0] pt-7">
                 {commercialPoints.map((point, index) => (
                   <React.Fragment key={point}>
-                    <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                    <span className="text-xs font-semibold text-[#51476B]">
                       {point}
                     </span>
 
                     {index !== commercialPoints.length - 1 && (
-                      <span className="hidden text-neutral-300 sm:inline dark:text-neutral-700">
+                      <span className="hidden text-[#B7AFC8] sm:inline">
                         •
                       </span>
                     )}
@@ -253,7 +253,7 @@ Thank you!`;
         </section>
 
         {/* MAIN FOOTER */}
-        <section className="border-t border-neutral-200 py-16 dark:border-white/[0.07]">
+        <section className="border-t border-[#E5DDF0] py-16">
           <div className="grid gap-14 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
             {/* BRAND */}
             <motion.div
@@ -274,7 +274,7 @@ Thank you!`;
                     className="object-contain"
                   />
 
-                  <div className="pointer-events-none absolute inset-0 rounded-full bg-[#E8FF00]/20 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-0 rounded-full bg-[#E65740]/20 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
                 </div>
 
                 <div className="relative h-12 w-[135px] sm:h-14 sm:w-[155px]">
@@ -282,16 +282,16 @@ Thank you!`;
                     src="/images/leadtext.png"
                     alt="LeadXDeal"
                     fill
-                    className="object-contain dark:brightness-0 dark:invert"
+                    className="object-contain"
                   />
                 </div>
               </Link>
 
-              <p className="mt-6 max-w-xl text-lg font-semibold leading-7 tracking-tight text-neutral-800 dark:text-neutral-200">
+              <p className="mt-6 max-w-xl text-lg font-semibold leading-7 tracking-tight text-[#230958]">
                 Building predictable B2B sales pipelines.
               </p>
 
-              <p className="mt-3 max-w-xl text-sm leading-7 text-neutral-500 dark:text-neutral-500">
+              <p className="mt-3 max-w-xl text-sm leading-7 text-[#625A75]">
                 Exclusive leads. Qualified conversations. Booked meetings.
                 LeadXDeal helps ambitious B2B teams build a sales pipeline
                 without the cost and complexity of building an outbound team
@@ -308,7 +308,7 @@ Thank you!`;
                 ].map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] font-semibold text-neutral-500 dark:border-white/[0.07] dark:bg-white/[0.025] dark:text-neutral-400"
+                    className="rounded-full border border-[#E5DDF0] bg-[#F0ECF8] px-3 py-1.5 text-[11px] font-semibold text-[#51476B]"
                   >
                     {item}
                   </span>
@@ -326,7 +326,7 @@ Thank you!`;
               <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-2">
                 {/* Explore */}
                 <div>
-                  <p className="mb-5 text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-600">
+                  <p className="mb-5 text-[10px] font-black uppercase tracking-[0.2em] text-[#817895]">
                     Explore
                   </p>
 
@@ -339,7 +339,7 @@ Thank you!`;
                         rel={
                           link.external ? "noopener noreferrer" : undefined
                         }
-                        className="group/link flex items-center justify-between rounded-lg py-2 text-sm text-neutral-500 transition-colors duration-200 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                        className="group/link flex items-center justify-between rounded-lg py-2 text-sm text-[#625A75] transition-colors duration-200 hover:text-[#E65740]"
                       >
                         <span>{link.title}</span>
 
@@ -353,7 +353,7 @@ Thank you!`;
 
                 {/* Legal */}
                 <div>
-                  <p className="mb-5 text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-600">
+                  <p className="mb-5 text-[10px] font-black uppercase tracking-[0.2em] text-[#817895]">
                     Legal
                   </p>
 
@@ -362,7 +362,7 @@ Thank you!`;
                       <Link
                         key={link.title}
                         href={link.href}
-                        className="group/link flex items-center justify-between rounded-lg py-2 text-sm text-neutral-500 transition-colors duration-200 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                        className="group/link flex items-center justify-between rounded-lg py-2 text-sm text-[#625A75] transition-colors duration-200 hover:text-[#E65740]"
                       >
                         <span>{link.title}</span>
 
@@ -377,15 +377,15 @@ Thank you!`;
         </section>
 
         {/* BOTTOM */}
-        <div className="border-t border-neutral-200 py-7 dark:border-white/[0.07]">
+        <div className="border-t border-[#E5DDF0] py-7">
           <div className="flex flex-col items-center justify-between gap-7 md:flex-row">
             {/* Copyright */}
             <div className="text-center md:text-left">
-              <p className="text-xs font-medium text-neutral-400 dark:text-neutral-500">
+              <p className="text-xs font-medium text-[#817895]">
                 © {new Date().getFullYear()} LeadXDeal. All rights reserved.
               </p>
 
-              <p className="mt-1 text-[11px] text-neutral-400/70 dark:text-neutral-600">
+              <p className="mt-1 text-[11px] text-[#817895]/70">
                 Where Leads Become Deals.
               </p>
             </div>
@@ -412,10 +412,10 @@ Thank you!`;
               repeatDelay: 2,
               ease: "easeInOut",
             }}
-            className="absolute left-0 top-0 h-full w-1/4 bg-gradient-to-r from-transparent via-[#E8FF00] to-transparent"
+            className="absolute left-0 top-0 h-full w-1/4 bg-gradient-to-r from-transparent via-[#E65740] to-transparent"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#E8FF00]/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#230958]/20 to-transparent" />
         </div>
       </div>
     </footer>

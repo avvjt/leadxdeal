@@ -1,7 +1,7 @@
+
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 
 import {
   Accordion,
@@ -15,25 +15,25 @@ const faqs = [
     id: "faq-1",
     question: "I’ve been burned by lead gen companies before. Why should I trust you?",
     answer:
-      "That’s exactly why our model is built around your risk, not ours. There is no retainer, no management fee and no long-term contract. You pay £150 only when a meeting that meets your agreed six-point qualification criteria is on your calendar. We have been delivering lead generation and appointment setting since 2022, and we only earn when you win.",
+      "You can start small. The Pipeline Accelerator is a one-month, $300 pilot. If it generates no qualified prospect conversations from the agreed target audience, we’ll refund your pilot investment, subject to the agreed campaign requirements and client cooperation. We have been delivering lead generation and appointment setting since 2022.",
   },
   {
     id: "faq-2",
-    question: "What happens to my setup fee if you can’t deliver?",
+    question: "What happens to my pilot investment if I continue?",
     answer:
-      "The £900 one-time setup funds the work of building your campaign: ICP research, messaging, outreach infrastructure, CRM/calendar integration and launch. After that, there is nothing to forfeit. If the campaign underperforms, you simply receive fewer billed meetings, not a sunk salary. We stay accountable by optimising continuously until the volume target is hit.",
+      "Your $300 pilot isn’t an additional setup fee. If you continue after the pilot month, the entire $300 is credited towards your first monthly service payment.",
   },
   {
     id: "faq-3",
-    question: "£150 per meeting sounds expensive. What’s the actual ROI?",
+    question: "How much does it cost after the pilot?",
     answer:
-      "Compare it with the alternative. One in-house SDR costs £34k–£75k a year before overheads, with unpredictable output and a typical cost of £300–£600+ per meeting. At £150 per qualified meeting, a campaign delivering 24 meetings costs £4,500 in month one including setup. In our Flowmetric scenario that supported £96,000 in new annual contract value, over 21 times the spend. You need to close very few deals for the maths to work.",
+      "The Pipeline Growth Partnership is a customised monthly plan based on your target audience, campaign scope and appointment-setting objectives. We agree it with you on a strategy call.",
   },
   {
     id: "faq-4",
-    question: "What if I pay for meetings but can’t close them?",
+    question: "Can you also close deals for us?",
     answer:
-      "Every meeting is pre-qualified against your own ICP and BANT criteria, and you receive full context on each prospect, so your team walks in prepared. We also review outcomes with you and keep refining targeting and messaging. If a meeting does not meet the agreed criteria, it is not a qualified meeting, and you do not pay for it.",
+      "Yes. With Performance-Based Sales Closing, you provide the leads and pay an agreed commission on successfully closed deals. With the End-to-End Sales Partnership, we generate, engage, book and close for a customised monthly base fee plus performance-based commission.",
   },
   {
     id: "faq-5",
@@ -49,15 +49,45 @@ const faqs = [
   },
   {
     id: "faq-7",
-    question: "Are there any hidden fees or surprise costs?",
+    question: "What if I get more meetings than I can handle?",
     answer:
-      "None. The price is £900 one-time setup plus £150 per qualified meeting. No retainers, no management fees, no ad campaign fees, and no payment for unqualified prospects.",
+      "A good problem to have. We can pace the volume to your team’s capacity, and scale back up as soon as you are ready.",
   },
   {
     id: "faq-8",
-    question: "Why is there no long-term contract?",
+    question: "Am I locked into a long-term contract?",
     answer:
-      "We believe results should keep you, not paperwork. There is no lock-in and no minimum commitment: you pay the one-time setup and then per qualified meeting. If you decide to stop, you stop.",
+      "The Pipeline Accelerator is a one-time, one-month pilot. Monthly partnerships are customised to your needs, with no unnecessary commitments.",
+  },
+  {
+    id: "faq-9",
+    question: "How is pricing structured?",
+    answer:
+      "There are three options: the $300 one-time Pipeline Accelerator, the customised monthly Pipeline Growth Partnership, and the Sales Conversion & Revenue Partnership (commission only, or a customised monthly base fee plus commission).",
+  },
+  {
+    id: "faq-10",
+    question: "What’s included in the pilot month?",
+    answer:
+      "A personalised strategy and kickoff session, targeted prospect research, personalised email and LinkedIn outreach, a multi-touch follow-up system, lead engagement and reply management, qualified discovery call booking and a campaign performance report.",
+  },
+  {
+    id: "faq-11",
+    question: "What makes you different from lead lists and lead marketplaces?",
+    answer:
+      "Lists and marketplaces sell contacts, often to several buyers at once. We create conversations. Every lead is exclusive, human-qualified against the six-point framework, and delivered as a booked meeting rather than a spreadsheet row.",
+  },
+  {
+    id: "faq-12",
+    question: "What if my market is already crowded?",
+    answer:
+      "Crowded markets are where a personalised, multi-channel approach stands out most. Book a strategy call and we will assess your market, your ICP and the best angle before you commit to anything.",
+  },
+  {
+    id: "faq-13",
+    question: "How do I know these case studies are real?",
+    answer:
+      "The case studies in this document are representative scenarios that show how our process can work in practice, not actual client results. We would rather be transparent than overstate. On a strategy call we will walk you through our methodology, the campaign build and the economics for your own market, so you can judge the fit.",
   },
 ];
 
@@ -65,88 +95,30 @@ export default function SomeFaq() {
   return (
     <section
       id="faqs"
-      className="
-        relative overflow-hidden
-        border-t border-neutral-200
-        bg-white
-        py-20 md:py-28
-        dark:border-white/[0.06]
-        dark:bg-[#0a0a0a]
-      "
+      className="relative overflow-hidden border-t border-[#230958]/10 bg-white py-20 sm:py-24 md:py-28"
     >
       {/* Background effects */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Grid */}
-        <div
-          className="
-            absolute inset-0
-            opacity-[0.025]
-            dark:opacity-[0.035]
-          "
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(0,0,0,0.8) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0,0,0,0.8) 1px, transparent 1px)
-            `,
-            backgroundSize: "50px 50px",
-          }}
-        />
-
-        {/* Lime glow */}
         <motion.div
           animate={{
-            x: [0, 80, -30, 0],
-            y: [0, -40, 30, 0],
-            scale: [1, 1.15, 0.95, 1],
+            x: [0, 50, -20, 0],
+            y: [0, -20, 20, 0],
+            scale: [1, 1.1, 0.95, 1],
           }}
           transition={{
             duration: 18,
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="
-            absolute
-            left-[15%] top-[-250px]
-            h-[550px] w-[550px]
-            rounded-full
-            bg-[#E8FF00]/[0.055]
-            blur-[130px]
-          "
+          className="absolute left-[15%] top-[-250px] h-[450px] w-[450px] rounded-full bg-[#E65740]/[0.035] blur-[130px]"
         />
 
-        {/* Blue glow */}
-        <motion.div
-          animate={{
-            x: [0, -60, 40, 0],
-            y: [0, 40, -30, 0],
-          }}
-          transition={{
-            duration: 16,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            absolute
-            right-[-180px] top-[40%]
-            h-[450px] w-[450px]
-            rounded-full
-            bg-blue-500/[0.045]
-            blur-[120px]
-          "
-        />
-
-        {/* Vignette */}
-        <div
-          className="
-            absolute inset-0
-            bg-[radial-gradient(circle_at_center,transparent_20%,rgba(255,255,255,0.75)_100%)]
-            dark:bg-[radial-gradient(circle_at_center,transparent_25%,rgba(0,0,0,0.7)_100%)]
-          "
-        />
+        <div className="absolute right-[-150px] top-[40%] h-[400px] w-[400px] rounded-full bg-[#230958]/[0.035] blur-[120px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
-        {/* Header */}
+
+        {/* HEADER */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -160,97 +132,25 @@ export default function SomeFaq() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-6 inline-flex"
+            className="mb-4 inline-flex"
           >
-            <div
-              className="
-                relative flex items-center gap-2
-                overflow-hidden
-                rounded-full
-                border border-neutral-200
-                bg-white/80
-                px-4 py-2
-                backdrop-blur-md
-                dark:border-white/10
-                dark:bg-white/[0.035]
-              "
-            >
-              <motion.span
-                animate={{ x: ["-120%", "250%"] }}
-                transition={{
-                  duration: 2.5,
-                  repeat: Infinity,
-                  repeatDelay: 3,
-                  ease: "easeInOut",
-                }}
-                className="
-                  absolute inset-y-0
-                  w-1/3
-                  bg-gradient-to-r
-                  from-transparent
-                  via-[#E8FF00]/25
-                  to-transparent
-                  blur-sm
-                "
-              />
-
-              <span
-                className="
-                  relative h-2 w-2
-                  rounded-full
-                  bg-[#E8FF00]
-                  shadow-[0_0_12px_rgba(232,255,0,0.9)]
-                "
-              />
-
-              <span
-                className="
-                  relative text-xs
-                  font-bold uppercase
-                  tracking-[0.2em]
-                  text-neutral-600
-                  dark:text-neutral-300
-                "
-              >
-                FAQs
-              </span>
-            </div>
+            <span className="text-xs font-black uppercase tracking-[0.3em] text-[#E65740] sm:text-sm">
+              COMMON QUESTIONS
+            </span>
           </motion.div>
 
-          <h2
-            className="
-              text-4xl font-black
-              tracking-[-0.04em]
-              text-neutral-950
-              sm:text-5xl
-              md:text-6xl
-              dark:text-white
-            "
-          >
-            Questions?
-            <br />
-            <span className="text-neutral-400 dark:text-neutral-500">
-              We’ve got answers.
-            </span>
+          <h2 className="text-3xl font-black tracking-tight text-[#230958] sm:text-4xl md:text-5xl">
+            FAQs about LeadXDeal
           </h2>
 
-          <p
-            className="
-              mx-auto mt-5
-              max-w-2xl
-              text-base leading-7
-              text-neutral-500
-              sm:text-lg
-              dark:text-neutral-400
-            "
-          >
-            Get answers to the most common questions about LeadXDeal,
-            our pricing, qualification process and how we generate
-            meetings for your sales team.
+          <div className="mx-auto mt-3 h-1 w-16 bg-[#E65740]" />
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#625D76] sm:text-base">
+            Get answers to the most common questions.
           </p>
         </motion.div>
 
-        {/* FAQ */}
+        {/* FAQ ACCORDION */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -259,183 +159,108 @@ export default function SomeFaq() {
             duration: 0.8,
             delay: 0.15,
           }}
-          className="mx-auto mt-14 max-w-4xl"
+          className="mx-auto mt-8 max-w-4xl"
         >
           <Accordion
             type="single"
             collapsible
-            className="w-full"
+            className="w-full space-y-2"
           >
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={faq.id}
-                value={faq.id}
-                className="
-                  group
-                  relative
-                  mb-3
-                  overflow-hidden
-                  rounded-2xl
-                  border
-                  border-neutral-200
-                  bg-white/70
-                  px-5
-                  transition-all
-                  duration-300
-                  hover:border-neutral-300
-                  hover:shadow-[0_10px_40px_rgba(0,0,0,0.05)]
-                  dark:border-white/[0.08]
-                  dark:bg-white/[0.025]
-                  dark:hover:border-white/[0.14]
-                  dark:hover:bg-white/[0.04]
-                "
-              >
-                {/* Animated top line */}
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.7,
-                    delay: index * 0.05,
-                  }}
-                  className="
-                    absolute left-0 top-0
-                    h-px w-full
-                    origin-left
-                    bg-gradient-to-r
-                    from-transparent
-                    via-[#E8FF00]/40
-                    to-transparent
-                  "
-                />
+            {faqs.map((faq, index) => {
+              const isCoral = index % 2 === 0;
 
-                <AccordionTrigger
-                  className="
-                    group/trigger
-                    flex
-                    w-full
-                    items-center
-                    gap-4
-                    py-6
-                    text-left
-                    text-base
-                    font-bold
-                    tracking-tight
-                    text-neutral-900
-                    hover:no-underline
-                    [&>svg]:hidden
-                    dark:text-white
-                    sm:text-lg
-                  "
+              return (
+                <AccordionItem
+                  key={faq.id}
+                  value={faq.id}
+                  className={`
+                    group relative overflow-hidden
+                    border-0 border-l-[8px]
+                    px-3 sm:px-5
+                    transition-all duration-300
+                    ${
+                      isCoral
+                        ? "border-l-[#E65740] bg-[#FBEDEA]"
+                        : "border-l-[#230958] bg-[#F0ECF8]"
+                    }
+                  `}
                 >
-                  {/* Number */}
-                  <span
+                  {/* Animated top accent */}
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.7,
+                      delay: index * 0.04,
+                    }}
+                    className={`absolute left-0 top-0 h-px w-full origin-left ${
+                      isCoral
+                        ? "bg-[#E65740]/30"
+                        : "bg-[#230958]/20"
+                    }`}
+                  />
+
+                  <AccordionTrigger
                     className="
-                      flex h-8 w-8
-                      shrink-0
-                      items-center justify-center
-                      rounded-lg
-                      border
-                      border-neutral-200
-                      bg-neutral-50
-                      text-[11px]
-                      font-black
-                      text-neutral-400
-                      transition-all
-                      duration-300
-                      group-hover/trigger:border-[#E8FF00]/40
-                      group-hover/trigger:text-neutral-700
-                      dark:border-white/10
-                      dark:bg-white/[0.03]
-                      dark:text-neutral-500
-                      dark:group-hover/trigger:border-[#E8FF00]/30
-                      dark:group-hover/trigger:text-[#E8FF00]
+                      group/trigger flex w-full items-center
+                      gap-3 py-4 text-left
+                      text-sm font-bold tracking-tight
+                      text-[#230958]
+                      hover:no-underline
+                      [&>svg]:hidden
+                      sm:text-base
                     "
                   >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                    {/* Question marker */}
+                    <span className="shrink-0 font-black text-[#E65740]">
+                      Q.
+                    </span>
 
-                  {/* Question */}
-                  <span className="flex-1">
-                    {faq.question}
-                  </span>
+                    {/* Question */}
+                    <span className="flex-1">
+                      {faq.question}
+                    </span>
 
-                  {/* Custom plus */}
-                  <span
-                    className="
-                      relative
-                      flex h-9 w-9
-                      shrink-0
-                      items-center justify-center
-                      rounded-full
-                      border
-                      border-neutral-200
-                      bg-neutral-50
-                      transition-all
-                      duration-300
-                      group-hover/trigger:border-[#E8FF00]
-                      group-hover/trigger:bg-[#E8FF00]/10
-                      dark:border-white/10
-                      dark:bg-white/[0.03]
-                      dark:group-hover/trigger:border-[#E8FF00]/40
-                      dark:group-hover/trigger:bg-[#E8FF00]/10
-                    "
-                  >
+                    {/* Custom plus/minus */}
                     <span
-                      className="
-                        absolute
-                        h-px w-3
-                        bg-neutral-500
-                        transition-all
-                        duration-300
-                        group-data-[state=open]/trigger:rotate-180
-                        dark:bg-neutral-400
-                      "
-                    />
+                      className={`
+                        relative flex h-7 w-7 shrink-0
+                        items-center justify-center
+                        rounded-full border
+                        transition-all duration-300
+                        ${
+                          isCoral
+                            ? "border-[#E65740]/30 bg-white/60 group-hover/trigger:bg-[#E65740]/10"
+                            : "border-[#230958]/20 bg-white/60 group-hover/trigger:bg-[#230958]/10"
+                        }
+                      `}
+                    >
+                      <span className="absolute h-px w-3 bg-[#230958] transition-transform duration-300" />
 
-                    <span
-                      className="
-                        absolute
-                        h-3 w-px
-                        bg-neutral-500
-                        transition-all
-                        duration-300
-                        group-data-[state=open]/trigger:rotate-90
-                        dark:bg-neutral-400
-                      "
-                    />
-                  </span>
-                </AccordionTrigger>
+                      <span className="absolute h-3 w-px bg-[#230958] transition-transform duration-300 group-data-[state=open]/trigger:rotate-90" />
+                    </span>
+                  </AccordionTrigger>
 
-                <AccordionContent
-                  className="
-                    pb-7
-                    pl-12
-                    pr-2
-                    text-sm
-                    leading-7
-                    text-neutral-500
-                    dark:text-neutral-400
-                    sm:text-base
-                  "
-                >
-                  <div
+                  <AccordionContent
                     className="
-                      border-l-2
-                      border-[#E8FF00]/30
-                      pl-5
+                      pb-4 pl-6 pr-2
+                      text-sm leading-6
+                      text-[#625D76]
+                      sm:pl-7 sm:text-[15px] sm:leading-7
                     "
                   >
-                    {faq.answer}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
+                    <div className="border-l-2 border-[#E65740]/30 pl-4">
+                      {faq.answer}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            })}
           </Accordion>
         </motion.div>
 
-        {/* Bottom CTA */}
+        {/* BOTTOM CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -443,13 +268,7 @@ export default function SomeFaq() {
           transition={{ duration: 0.7 }}
           className="mt-14 text-center"
         >
-          <p
-            className="
-      text-sm
-      text-neutral-500
-      dark:text-neutral-400
-    "
-          >
+          <p className="text-sm text-[#625D76]">
             Still have questions?
           </p>
 
@@ -461,19 +280,15 @@ export default function SomeFaq() {
             rel="noopener noreferrer"
             aria-label="Talk to the LeadXDeal team on WhatsApp"
             className="
-      group
-      mt-3
-      inline-flex
-      items-center
-      gap-2
-      text-sm
-      font-bold
-      text-neutral-900
-      transition-colors
-      hover:text-[#8da000]
-      dark:text-white
-      dark:hover:text-[#E8FF00]
-    "
+              group mt-3 inline-flex items-center gap-2
+              bg-[#E65740] px-7 py-3.5
+              text-sm font-bold text-white
+              shadow-[0_8px_25px_rgba(230,87,64,0.18)]
+              transition-all duration-300
+              hover:-translate-y-1
+              hover:bg-[#D94B35]
+              hover:shadow-[0_12px_30px_rgba(230,87,64,0.25)]
+            "
           >
             Talk to our team
 

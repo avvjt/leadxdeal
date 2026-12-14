@@ -2,7 +2,6 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import {
   ArrowRight,
@@ -25,7 +24,7 @@ const comparisons = [
     label: "Cost Model",
     icon: CircleDollarSign,
     inHouse: "£34,200–£41,100 base salary, £40k–£75k OTE, fixed whatever the output",
-    leadxdeal: "£900 one-time setup + £150 per qualified meeting",
+    leadxdeal: "$300 one-month pilot, then a customised monthly partnership",
   },
   {
     label: "Meetings / Month",
@@ -61,13 +60,7 @@ const comparisons = [
     label: "Commercial Risk",
     icon: Gauge,
     inHouse: "100% on you; paid even if underperforming",
-    leadxdeal: "Zero retainer; pay only for qualified meetings",
-  },
-  {
-    label: "Unit Cost per Meeting",
-    icon: CircleDollarSign,
-    inHouse: "Unpredictable (£300–£600+)",
-    leadxdeal: "Fixed at £150",
+    leadxdeal: "Start with a one-month pilot, with a conditional refund promise",
   },
   {
     label: "Scalability",
@@ -109,54 +102,51 @@ function ComparisonRow({
         delay: index * 0.04,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group relative grid grid-cols-1 overflow-hidden border-b border-zinc-200 last:border-b-0 dark:border-zinc-800/80 md:grid-cols-[0.7fr_1fr_1fr]"
+      className="group relative grid grid-cols-1 overflow-hidden border-b border-[#230958]/10 last:border-b-0 md:grid-cols-[0.7fr_1fr_1fr]"
     >
       {/* Label */}
-      <div className="flex items-center gap-3 bg-zinc-50/80 p-5 dark:bg-zinc-950/50 sm:p-6">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 sm:h-11 sm:w-11">
-          <Icon className="h-5 w-5 text-zinc-500" />
+      <div className="flex items-center gap-3 bg-[#F0ECF8] p-5 sm:p-6">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#230958]/10 bg-white sm:h-11 sm:w-11">
+          <Icon className="h-5 w-5 text-[#230958]" />
         </div>
 
-        <span className="text-base font-semibold leading-6 text-zinc-800 dark:text-zinc-200 sm:text-lg">
+        <span className="text-base font-semibold leading-6 text-[#230958] sm:text-lg">
           {item.label}
         </span>
       </div>
 
       {/* In-house */}
-      <div className="relative border-t border-zinc-200 p-5 dark:border-zinc-800/80 md:border-l md:border-t-0 sm:p-6">
+      <div className="relative border-t border-[#230958]/10 bg-white p-5 md:border-l md:border-t-0 sm:p-6">
         <div className="mb-3 flex items-center gap-2 md:hidden">
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-red-500/10">
-            <X className="h-3.5 w-3.5 text-red-500" />
+          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E65740]/10">
+            <X className="h-3.5 w-3.5 text-[#E65740]" />
           </div>
 
-          <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            In-House SDR
+          <span className="text-xs font-bold uppercase tracking-wider text-[#625D76]">
+            In-House SDR Reality
           </span>
         </div>
 
         <div className="flex gap-3">
-          <div className="mt-0.5 hidden h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500/10 md:flex">
-            <X className="h-3.5 w-3.5 text-red-500" />
+          <div className="mt-0.5 hidden h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E65740]/10 md:flex">
+            <X className="h-3.5 w-3.5 text-[#E65740]" />
           </div>
 
-          <p className="text-base leading-7 text-zinc-500 dark:text-zinc-400">
+          <p className="text-base leading-7 text-[#625D76]">
             {item.inHouse}
           </p>
         </div>
       </div>
 
       {/* LeadXDeal */}
-      <div className="relative border-t border-[#E8FF00]/10 bg-[#E8FF00]/[0.025] p-5 dark:bg-[#E8FF00]/[0.02] md:border-l md:border-t-0 sm:p-6">
-        {/* Highlight line */}
-        <div className="absolute bottom-0 left-0 top-0 w-px bg-gradient-to-b from-transparent via-[#E8FF00]/50 to-transparent" />
-
+      <div className="relative border-t border-[#E65740]/10 bg-[#FBEDEA] p-5 md:border-l md:border-t-0 sm:p-6">
         <div className="mb-3 flex items-center gap-2 md:hidden">
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E8FF00]/15">
-            <Check className="h-3.5 w-3.5 text-[#94a300] dark:text-[#E8FF00]" />
+          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E65740]/10">
+            <Check className="h-3.5 w-3.5 text-[#E65740]" />
           </div>
 
-          <span className="text-xs font-bold uppercase tracking-wider text-[#8c9b00] dark:text-[#E8FF00]">
-            LeadXDeal
+          <span className="text-xs font-bold uppercase tracking-wider text-[#230958]">
+            LeadXDeal Results
           </span>
         </div>
 
@@ -169,12 +159,12 @@ function ComparisonRow({
               type: "spring",
               stiffness: 250,
             }}
-            className="mt-0.5 hidden h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8FF00]/15 md:flex"
+            className="mt-0.5 hidden h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white md:flex"
           >
-            <Check className="h-3.5 w-3.5 text-[#94a300] dark:text-[#E8FF00]" />
+            <Check className="h-3.5 w-3.5 text-[#F04432]" />
           </motion.div>
 
-          <p className="text-base font-medium leading-7 text-zinc-800 dark:text-zinc-200">
+          <p className="text-base font-semibold leading-7 text-[#230958]">
             {item.leadxdeal}
           </p>
         </div>
@@ -192,38 +182,30 @@ export default function CompareOptions() {
   });
 
   return (
-    <section className="relative overflow-hidden bg-zinc-50 py-20 dark:bg-[#050505] sm:py-28 lg:py-32">
+    <section className="relative overflow-hidden bg-white py-20 sm:py-28 lg:py-32">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(128,128,128,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(128,128,128,.5) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
-        />
+        <div className="absolute left-1/2 top-[-250px] h-[550px] w-[800px] -translate-x-1/2 rounded-full bg-[#E65740]/[0.035] blur-[150px]" />
 
-        <div className="absolute left-1/2 top-[-250px] h-[550px] w-[800px] -translate-x-1/2 rounded-full bg-[#E8FF00]/5 blur-[150px]" />
-
-        <div className="absolute -right-40 top-1/2 h-80 w-80 rounded-full bg-[#007F83]/5 blur-[120px]" />
+        <div className="absolute -right-40 top-1/2 h-80 w-80 rounded-full bg-[#230958]/[0.04] blur-[120px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
         {/* HEADER */}
         <div
           ref={headerRef}
-          className="mx-auto mb-12 max-w-4xl text-center sm:mb-16 lg:mb-18"
+          className="mx-auto mb-12 max-w-4xl text-center sm:mb-16 lg:mb-[72px]"
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E65740]/20 bg-[#FBEDEA] px-4 py-2"
           >
-            <Sparkles className="h-4 w-4 text-[#99a900] dark:text-[#E8FF00]" />
+            <Sparkles className="h-4 w-4 text-[#E65740]" />
 
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 sm:text-sm">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E65740] sm:text-sm">
               Compare Options
             </span>
           </motion.div>
@@ -235,10 +217,10 @@ export default function CompareOptions() {
               duration: 0.8,
               delay: 0.1,
             }}
-            className="text-4xl font-semibold leading-tight tracking-[-0.045em] text-zinc-950 dark:text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="text-4xl font-semibold leading-tight tracking-[-0.045em] text-[#230958] sm:text-5xl md:text-6xl"
           >
             Why Businesses Choose{" "}
-            <span className="text-[#9aaa00] dark:text-[#E8FF00]">
+            <span className="text-[#E65740]">
               LeadXDeal
             </span>
           </motion.h2>
@@ -250,7 +232,7 @@ export default function CompareOptions() {
               duration: 0.7,
               delay: 0.25,
             }}
-            className="mt-6 text-base font-medium leading-7 text-zinc-500 dark:text-zinc-400 sm:text-lg sm:leading-8"
+            className="mt-6 text-base font-medium leading-7 text-[#625D76] sm:text-lg sm:leading-8"
           >
             Real process. Real economics. Real growth.
           </motion.p>
@@ -265,40 +247,29 @@ export default function CompareOptions() {
             duration: 0.8,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="relative overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.05)] dark:border-zinc-800 dark:bg-[#0a0a0a] dark:shadow-[0_25px_80px_rgba(0,0,0,0.3)] sm:rounded-[2rem]"
+          className="relative overflow-hidden rounded-[1.5rem] border border-[#230958]/10 bg-white shadow-[0_25px_80px_rgba(35,9,88,0.06)] sm:rounded-[2rem]"
         >
           {/* Desktop header */}
-          <div className="hidden grid-cols-[0.7fr_1fr_1fr] border-b border-zinc-200 md:grid dark:border-zinc-800">
-            <div className="p-6 lg:p-7">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+          <div className="hidden grid-cols-[0.7fr_1fr_1fr] border-b border-white/20 md:grid">
+            <div className="bg-[#230958] p-6 lg:p-7">
+              <span className="text-sm font-bold text-white">
                 What Matters
               </span>
             </div>
 
-            <div className="border-l border-zinc-200 bg-zinc-50/80 p-6 dark:border-zinc-800 dark:bg-zinc-950/60 lg:p-7">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+            <div className="border-l border-white/20 bg-[#5B4A82] p-6 lg:p-7">
+              <span className="text-sm font-bold text-white">
                 In-House SDR Reality
               </span>
             </div>
 
-            <div className="relative border-l border-[#E8FF00]/20 bg-[#E8FF00]/[0.05] p-6 dark:bg-[#E8FF00]/[0.035] lg:p-7">
-              {/* Header glow */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[#E8FF00]/5 blur-2xl" />
+            <div className="border-l border-white/20 bg-[#F04432] p-6 lg:p-7">
+              <div className="flex items-center gap-3">
+                <Sparkles className="h-5 w-5 text-white" />
 
-              <div className="relative flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8FF00]">
-                  <Sparkles className="h-4 w-4 text-black" />
-                </div>
-
-                <div>
-                  <span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#8e9d00] dark:text-[#E8FF00]">
-                    LeadXDeal
-                  </span>
-
-                  <span className="mt-1 block text-sm font-medium text-zinc-500">
-                    Results
-                  </span>
-                </div>
+                <span className="text-sm font-bold text-white">
+                  LeadXDeal Results
+                </span>
               </div>
             </div>
           </div>
@@ -315,7 +286,7 @@ export default function CompareOptions() {
           </div>
 
           {/* Bottom brand strip */}
-          <div className="relative overflow-hidden border-t border-zinc-200 bg-zinc-50 px-6 py-5 dark:border-zinc-800 dark:bg-zinc-950/70 sm:px-8">
+          <div className="relative overflow-hidden border-t border-[#230958]/10 bg-[#F0ECF8] px-6 py-5 sm:px-8">
             <motion.div
               initial={{ x: "-100%" }}
               whileInView={{ x: "100%" }}
@@ -325,23 +296,23 @@ export default function CompareOptions() {
                 delay: 0.4,
                 ease: "easeInOut",
               }}
-              className="absolute left-0 top-0 h-px w-1/3 bg-gradient-to-r from-transparent via-[#E8FF00] to-transparent"
+              className="absolute left-0 top-0 h-px w-1/3 bg-gradient-to-r from-transparent via-[#E65740] to-transparent"
             />
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
-              <span className="text-sm text-zinc-500 sm:text-base">
+              <span className="text-sm text-[#625D76] sm:text-base">
                 Less fixed overhead
               </span>
 
-              <span className="hidden h-1 w-1 rounded-full bg-[#E8FF00] sm:block" />
+              <span className="hidden h-1 w-1 rounded-full bg-[#E65740] sm:block" />
 
-              <span className="text-sm text-zinc-500 sm:text-base">
+              <span className="text-sm text-[#625D76] sm:text-base">
                 More qualified conversations
               </span>
 
-              <span className="hidden h-1 w-1 rounded-full bg-[#E8FF00] sm:block" />
+              <span className="hidden h-1 w-1 rounded-full bg-[#E65740] sm:block" />
 
-              <span className="text-sm font-semibold text-zinc-800 dark:text-zinc-300 sm:text-base">
+              <span className="text-sm font-semibold text-[#230958] sm:text-base">
                 Pay for results
               </span>
             </div>
@@ -356,83 +327,78 @@ export default function CompareOptions() {
           transition={{ duration: 0.8 }}
           className="mx-auto mt-10 max-w-5xl"
         >
-          <div className="relative overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#0c0c0c] sm:rounded-[1.75rem] sm:p-9 lg:p-10">
-            {/* Glow */}
-            <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#E8FF00]/5 blur-[90px]" />
+          <div className="relative overflow-hidden rounded-[1.5rem] border border-[#230958]/10 bg-white p-6 shadow-[0_15px_50px_rgba(35,9,88,0.04)] sm:rounded-[1.75rem] sm:p-9 lg:p-10">
 
             <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8FF00]/10">
-                    <TrendingUp className="h-5 w-5 text-[#96a500] dark:text-[#E8FF00]" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FBEDEA]">
+                    <TrendingUp className="h-5 w-5 text-[#E65740]" />
                   </div>
 
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 sm:text-sm">
-                    Illustrative SDR Comparison
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#E65740] sm:text-sm">
+                    Your Growth Starts Here
                   </span>
                 </div>
 
-                <p className="max-w-3xl text-base leading-7 text-zinc-500 dark:text-zinc-400 sm:text-lg sm:leading-8">
-                  A typical UK SDR costs around{" "}
-                  <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-                    £57.5k OTE midpoint
+                <p className="max-w-3xl text-base leading-7 text-[#625D76] sm:text-lg sm:leading-8">
+                  Instead of committing to the fixed costs of an in-house
+                  sales team, start with our{" "}
+                  <strong className="font-semibold text-[#230958]">
+                    $300 one-month Pipeline Accelerator pilot.
                   </strong>{" "}
-                  plus roughly 25% for employer costs, tools and management,
-                  which is over{" "}
-                  <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-                    £70,000 a year
-                  </strong>{" "}
-                  before ramp-up, and it is paid whether or not meetings are
-                  booked.
+                  Validate the campaign with a targeted audience, then
+                  move into a customised monthly partnership built around
+                  your business goals.
                 </p>
               </div>
 
               {/* Cost visual */}
-              <div className="min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900/60 sm:min-w-[260px] sm:p-6">
+              <div className="min-w-0 rounded-2xl border border-[#230958]/10 bg-[#F0ECF8] p-5 sm:min-w-[260px] sm:p-6">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                    Year One
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#625D76]">
+                    Starting Point
                   </span>
 
-                  <span className="text-xs font-medium text-zinc-400">
-                    20 meetings / month
+                  <span className="text-xs font-medium text-[#625D76]">
+                    One month
                   </span>
                 </div>
 
                 <div className="flex flex-wrap items-end gap-2">
-                  <span className="text-4xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-5xl">
-                    £36,900
+                  <span className="text-4xl font-bold tracking-tight text-[#230958] sm:text-5xl">
+                    $300
                   </span>
 
-                  <span className="pb-1 text-sm text-zinc-500">
-                    LeadXDeal
+                  <span className="pb-1 text-sm font-medium text-[#625D76]">
+                    Pilot
                   </span>
                 </div>
 
-                <div className="mt-4 h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-white">
                   <motion.div
                     initial={{ width: 0 }}
-                    whileInView={{ width: "52%" }}
+                    whileInView={{ width: "100%" }}
                     viewport={{ once: true }}
                     transition={{
                       duration: 1.2,
                       delay: 0.3,
                     }}
-                    className="h-full rounded-full bg-[#E8FF00]"
+                    className="h-full rounded-full bg-[#E65740]"
                   />
                 </div>
 
-                <p className="mt-3 text-xs leading-5 text-zinc-500">
-                  £900 + (£150 × 20 × 12)
+                <p className="mt-3 text-xs leading-5 text-[#625D76]">
+                  Pipeline Accelerator · One-time pilot month
                 </p>
               </div>
             </div>
 
-            <div className="relative mt-7 border-t border-zinc-100 pt-6 dark:border-zinc-800">
-              <p className="text-sm leading-7 text-zinc-500 dark:text-zinc-400">
-                At 20 meetings a month, LeadXDeal costs £900 + (£150 × 20 ×
-                12) = £36,900 in year one, and the cost only rises when
-                meetings are actually delivered.
+            <div className="relative mt-7 border-t border-[#230958]/10 pt-6">
+              <p className="text-sm leading-7 text-[#625D76]">
+                Your $300 pilot investment is credited towards your
+                first monthly service payment if you continue after
+                the pilot month.
               </p>
             </div>
           </div>
@@ -453,7 +419,7 @@ export default function CompareOptions() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Compare LeadXDeal services for your business on WhatsApp"
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#E8FF00] px-6 py-4 text-base font-bold text-black shadow-[0_0_35px_rgba(232,255,0,0.12)] transition-all duration-300 hover:shadow-[0_0_55px_rgba(232,255,0,0.3)] sm:px-8 sm:text-lg"
+            className="group inline-flex items-center justify-center gap-3 bg-[#F04432] px-6 py-4 text-base font-bold text-white shadow-[0_8px_25px_rgba(240,68,50,0.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#DF3829] hover:shadow-[0_12px_30px_rgba(240,68,50,0.25)] sm:px-8 sm:text-lg"
           >
             See How We Compare for Your Business
 

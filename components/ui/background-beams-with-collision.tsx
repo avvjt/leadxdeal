@@ -1,4 +1,6 @@
+
 "use client";
+
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 import React, { useRef, useState, useEffect } from "react";
@@ -70,7 +72,7 @@ export const BackgroundBeamsWithCollision = ({
     <div
       ref={parentRef}
       className={cn(
-        "h-64 md:h-80 bg-white dark:bg-[oklch(0.147_0.004_49.25)] relative flex items-center w-full justify-center overflow-hidden",
+        "h-64 md:h-80 bg-white relative flex items-center w-full justify-center overflow-hidden",
         className
       )}
     >
@@ -84,12 +86,13 @@ export const BackgroundBeamsWithCollision = ({
       ))}
 
       {children}
+
       <div
         ref={containerRef}
-        className="absolute bottom-0 bg-neutral-100 dark:bg-neutral-800 w-full inset-x-0 pointer-events-none"
+        className="absolute bottom-0 bg-[#F0ECF8] w-full inset-x-0 pointer-events-none"
         style={{
           boxShadow:
-            "0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset",
+            "0 0 24px rgba(35, 9, 88, 0.04), 0 1px 1px rgba(35, 9, 88, 0.03), 0 0 0 1px rgba(35, 9, 88, 0.04), 0 0 4px rgba(35, 9, 88, 0.05), 0 16px 68px rgba(35, 9, 88, 0.04), 0 1px 0 rgba(255, 255, 255, 0.8) inset",
         }}
       ></div>
     </div>
@@ -115,6 +118,7 @@ const CollisionMechanism = React.forwardRef<
   }
 >(({ parentRef, containerRef, beamOptions = {} }, ref) => {
   const beamRef = useRef<HTMLDivElement>(null);
+
   const [collision, setCollision] = useState<{
     detected: boolean;
     coordinates: { x: number; y: number } | null;
@@ -122,42 +126,45 @@ const CollisionMechanism = React.forwardRef<
     detected: false,
     coordinates: null,
   });
+
   const [beamKey, setBeamKey] = useState(0);
-  const [cycleCollisionDetected, setCycleCollisionDetected] = useState(false);
+  const [cycleCollisionDetected, setCycleCollisionDetected] =
+    useState(false);
 
   useEffect(() => {
-    const checkCollision = () => {
-      if (
-        beamRef.current &&
-        containerRef.current &&
-        parentRef.current &&
-        !cycleCollisionDetected
-      ) {
-        const beamRect = beamRef.current.getBoundingClientRect();
-        const containerRect = containerRef.current.getBoundingClientRect();
-        const parentRect = parentRef.current.getBoundingClientRect();
+  const checkCollision = () => {
+    if (
+      beamRef.current &&
+      containerRef.current &&
+      parentRef.current &&
+      !cycleCollisionDetected
+    ) {
+      const beamRect = beamRef.current.getBoundingClientRect();
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const parentRect = parentRef.current.getBoundingClientRect();
 
-        if (beamRect.bottom >= containerRect.top) {
-          const relativeX =
-            beamRect.left - parentRect.left + beamRect.width / 2;
-          const relativeY = beamRect.bottom - parentRect.top;
+      if (beamRect.bottom >= containerRect.top) {
+        const relativeX =
+          beamRect.left - parentRect.left + beamRect.width / 2;
+        const relativeY = beamRect.bottom - parentRect.top;
 
-          setCollision({
-            detected: true,
-            coordinates: {
-              x: relativeX,
-              y: relativeY,
-            },
-          });
-          setCycleCollisionDetected(true);
-        }
+        setCollision({
+          detected: true,
+          coordinates: {
+            x: relativeX,
+            y: relativeY,
+          },
+        });
+
+        setCycleCollisionDetected(true);
       }
-    };
+    }
+  };
 
-    const animationInterval = setInterval(checkCollision, 50);
+  const animationInterval = setInterval(checkCollision, 50);
 
-    return () => clearInterval(animationInterval);
-  }, [cycleCollisionDetected, containerRef]);
+  return () => clearInterval(animationInterval);
+}, [cycleCollisionDetected, containerRef]);
 
   useEffect(() => {
     if (collision.detected && collision.coordinates) {
@@ -199,10 +206,11 @@ const CollisionMechanism = React.forwardRef<
           repeatDelay: beamOptions.repeatDelay || 0,
         }}
         className={cn(
-          "absolute left-0 top-20 m-auto h-14 w-px rounded-full bg-gradient-to-t from-indigo-500 via-purple-500 to-transparent dark:from-indigo-400 dark:via-purple-400 dark:to-transparent",
+          "absolute left-0 top-20 m-auto h-14 w-px rounded-full bg-gradient-to-t from-[#E65740] via-[#230958] to-transparent",
           beamOptions.className
         )}
       />
+
       <AnimatePresence>
         {collision.detected && collision.coordinates && (
           <Explosion
@@ -238,8 +246,9 @@ const Explosion = ({ ...props }: React.HTMLProps<HTMLDivElement>) => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 1.5, ease: "easeOut" }}
-        className="absolute -inset-x-10 top-0 m-auto h-2 w-10 rounded-full bg-gradient-to-r from-transparent via-indigo-500 to-transparent dark:via-indigo-400 blur-sm"
+        className="absolute -inset-x-10 top-0 m-auto h-2 w-10 rounded-full bg-gradient-to-r from-transparent via-[#E65740] to-transparent blur-sm"
       ></motion.div>
+
       {spans.map((span) => (
         <motion.span
           key={span.id}
@@ -249,8 +258,11 @@ const Explosion = ({ ...props }: React.HTMLProps<HTMLDivElement>) => {
             y: span.directionY,
             opacity: 0,
           }}
-          transition={{ duration: Math.random() * 1.5 + 0.5, ease: "easeOut" }}
-          className="absolute h-1 w-1 rounded-full bg-gradient-to-b from-indigo-500 to-purple-500 dark:from-indigo-400 dark:to-purple-400"
+          transition={{
+            duration: Math.random() * 1.5 + 0.5,
+            ease: "easeOut",
+          }}
+          className="absolute h-1 w-1 rounded-full bg-gradient-to-b from-[#E65740] to-[#230958]"
         />
       ))}
     </div>

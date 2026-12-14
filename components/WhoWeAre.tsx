@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef } from "react";
@@ -18,11 +19,7 @@ import {
   Users,
   BarChart3,
   TrendingUp,
-  Mail,
 } from "lucide-react";
-
-const LIME = "#E8FF00";
-const TURQUOISE = "#20BFC2";
 
 const combineItems = [
   { title: "Targeted B2B prospecting", icon: Target },
@@ -69,25 +66,25 @@ const whyLeadXDeal = [
   {
     title: "Multi-channel outreach",
     description:
-      "LinkedIn, email, AI automation, follow-up and CRM work together.",
+      "LinkedIn + email + AI automation + follow-up + CRM, not a single channel.",
     icon: Zap,
   },
   {
     title: "Your ICP, your rules",
     description:
-      "You define your industries, job titles, geography and ideal customers.",
+      "You set the industries, titles, geography and criteria.",
     icon: Target,
   },
   {
-    title: "Performance-based model",
+    title: "Low-risk start",
     description:
-      "Our incentives are aligned with generating relevant sales opportunities.",
+      "Begin with a one-month pilot before moving to a monthly partnership.",
     icon: BarChart3,
   },
   {
-    title: "You sell. We build the pipeline.",
+    title: "You sell",
     description:
-      "Your team focuses on conversations, relationships and closing deals.",
+      "We build the pipeline. Your team does what it does best: closing deals.",
     icon: TrendingUp,
   },
 ];
@@ -125,20 +122,20 @@ const tools = [
 ];
 
 const sectionHeading =
-  "text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl";
+  "text-4xl font-black leading-[1.08] tracking-tight text-[#230958] sm:text-5xl lg:text-6xl";
 
 const sectionDescription =
-  "text-lg leading-8 text-zinc-300 sm:text-xl sm:leading-9";
+  "text-lg leading-8 text-[#625A75] sm:text-xl sm:leading-9";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#20BFC2]/25 bg-[#20BFC2]/[0.08] px-4 py-2.5">
+    <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#E65740]/20 bg-[#FFF1ED] px-4 py-2.5">
       <span className="relative flex h-2.5 w-2.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#20BFC2] opacity-60" />
-        <span className="relative h-2.5 w-2.5 rounded-full bg-[#20BFC2]" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E65740] opacity-60" />
+        <span className="relative h-2.5 w-2.5 rounded-full bg-[#E65740]" />
       </span>
 
-      <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#20BFC2]">
+      <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#E65740]">
         {children}
       </span>
     </div>
@@ -151,7 +148,7 @@ function AccentHeading({
   children: React.ReactNode;
 }) {
   return (
-    <h3 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+    <h3 className="text-3xl font-black tracking-tight text-[#230958] sm:text-4xl lg:text-5xl">
       {children}
     </h3>
   );
@@ -184,14 +181,14 @@ export default function WhoWeAre() {
   });
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#050707] py-24 sm:py-32 lg:py-36">
+    <section className="relative isolate overflow-hidden bg-white py-24 sm:py-32 lg:py-36">
       {/* Background effects */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div
           className="absolute inset-0 opacity-[0.035]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px)",
+              "linear-gradient(rgba(35,9,88,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(35,9,88,.055) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
           }}
         />
@@ -206,12 +203,12 @@ export default function WhoWeAre() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute left-1/2 top-[-240px] h-[650px] w-[850px] -translate-x-1/2 rounded-full bg-[#E8FF00]/[0.07] blur-[150px]"
+          className="absolute left-1/2 top-[-240px] h-[650px] w-[850px] -translate-x-1/2 rounded-full bg-[#E65740]/[0.055] blur-[150px]"
         />
 
-        <div className="absolute -left-48 top-[30%] h-[450px] w-[450px] rounded-full bg-[#20BFC2]/[0.09] blur-[150px]" />
+        <div className="absolute -left-48 top-[30%] h-[450px] w-[450px] rounded-full bg-[#230958]/[0.07] blur-[150px]" />
 
-        <div className="absolute -right-48 bottom-[10%] h-[450px] w-[450px] rounded-full bg-[#E8FF00]/[0.045] blur-[150px]" />
+        <div className="absolute -right-48 bottom-[10%] h-[450px] w-[450px] rounded-full bg-[#E65740]/[0.04] blur-[150px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -236,7 +233,7 @@ export default function WhoWeAre() {
               className={`${sectionHeading} max-w-3xl`}
             >
               Your Outsourced
-              <span className="mt-2 block bg-gradient-to-r from-[#20BFC2] via-white to-[#E8FF00] bg-clip-text text-transparent">
+              <span className="mt-2 block bg-gradient-to-r from-[#230958] via-[#51476B] to-[#E65740] bg-clip-text text-transparent">
                 Sales Development Team
               </span>
             </motion.h2>
@@ -259,24 +256,22 @@ export default function WhoWeAre() {
               initial={{ opacity: 0, y: 25 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="relative mt-10 overflow-hidden rounded-2xl border border-[#E8FF00]/20 bg-gradient-to-br from-[#E8FF00]/[0.09] to-[#20BFC2]/[0.045] p-6 shadow-[0_0_50px_rgba(232,255,0,0.035)] sm:p-8"
+              className="relative mt-10 overflow-hidden rounded-2xl border-l-[5px] border-l-[#E65740] border border-[#E5DDF0] bg-[#F0ECF8] p-6 shadow-[0_10px_35px_rgba(35,9,88,0.035)] sm:p-8"
             >
-              <div className="absolute bottom-0 left-0 top-0 w-1 bg-gradient-to-b from-[#E8FF00] to-[#20BFC2]" />
-
               <div className="flex items-start gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E8FF00]/20 bg-[#E8FF00]/10">
-                  <Target className="h-6 w-6 text-[#E8FF00]" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E65740]/20 bg-white">
+                  <Target className="h-6 w-6 text-[#E65740]" />
                 </div>
 
                 <div>
-                  <span className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#E8FF00]">
+                  <span className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#E65740]">
                     Our Goal
                   </span>
 
-                  <p className="mt-3 text-lg leading-8 text-zinc-200 sm:text-xl sm:leading-9">
-                    We don&apos;t just generate leads. We create conversations
-                    with people who could actually buy from you, and book the
-                    meeting.
+                  <p className="mt-3 text-lg font-semibold leading-8 text-[#230958] sm:text-xl sm:leading-9">
+                    Our goal is simple: we don&apos;t just generate leads. We
+                    create conversations with people who could actually buy
+                    from you, and book the meeting.
                   </p>
                 </div>
               </div>
@@ -294,25 +289,25 @@ export default function WhoWeAre() {
             }}
             className="relative mx-auto w-full max-w-xl"
           >
-            <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-[#E8FF00]/[0.08] to-[#20BFC2]/[0.08] blur-[70px]" />
+            <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-[#E65740]/[0.06] to-[#230958]/[0.05] blur-[70px]" />
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0B1010]/95 p-6 shadow-[0_30px_100px_rgba(0,0,0,0.5)] sm:p-8 lg:p-9">
-              <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#20BFC2] to-[#E8FF00]" />
+            <div className="relative overflow-hidden rounded-[2rem] border border-[#E5DDF0] bg-white p-6 shadow-[0_25px_80px_rgba(35,9,88,0.07)] sm:p-8 lg:p-9">
+              <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-[#230958] to-[#E65740]" />
 
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div className="flex items-center justify-between gap-4 border-b border-[#E5DDF0] pb-6">
                 <div>
-                  <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#20BFC2]">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E65740]">
                     LeadXDeal Engine
                   </span>
 
-                  <p className="mt-2 text-xl font-bold text-white sm:text-2xl">
+                  <p className="mt-2 text-xl font-bold text-[#230958] sm:text-2xl">
                     Sales Development
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 rounded-full border border-[#E8FF00]/20 bg-[#E8FF00]/[0.08] px-3 py-2">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#E8FF00]" />
-                  <span className="text-xs font-extrabold tracking-wider text-[#E8FF00]">
+                <div className="flex items-center gap-2 rounded-full border border-[#E65740]/20 bg-[#FFF1ED] px-3 py-2">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#E65740]" />
+                  <span className="text-xs font-extrabold tracking-wider text-[#E65740]">
                     ACTIVE
                   </span>
                 </div>
@@ -331,24 +326,24 @@ export default function WhoWeAre() {
                         duration: 0.5,
                         delay: 0.55 + index * 0.12,
                       }}
-                      className="group flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-colors duration-300 hover:border-[#20BFC2]/30 hover:bg-[#20BFC2]/[0.04] sm:p-5"
+                      className="group flex items-center gap-4 rounded-2xl border border-[#E5DDF0] bg-[#F0ECF8]/70 p-4 transition-colors duration-300 hover:border-[#E65740]/40 hover:bg-[#FFF1ED] sm:p-5"
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E8FF00]/10 bg-[#E8FF00]/[0.07] transition-colors group-hover:bg-[#E8FF00]/[0.12]">
-                        <StepIcon className="h-6 w-6 text-[#E8FF00]" />
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E65740]/10 bg-white transition-colors group-hover:bg-[#FFF1ED]">
+                        <StepIcon className="h-6 w-6 text-[#E65740]" />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-lg font-bold text-white sm:text-xl">
+                        <p className="text-lg font-bold text-[#230958] sm:text-xl">
                           {step.label}
                         </p>
 
-                        <p className="mt-1 text-base leading-6 text-zinc-400">
+                        <p className="mt-1 text-base leading-6 text-[#625A75]">
                           {step.sub}
                         </p>
                       </div>
 
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#20BFC2]/10">
-                        <Check className="h-4 w-4 text-[#20BFC2]" />
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white">
+                        <Check className="h-4 w-4 text-[#E65740]" />
                       </div>
                     </motion.div>
                   );
@@ -356,29 +351,29 @@ export default function WhoWeAre() {
               </div>
 
               {/* Outcome */}
-              <div className="mt-7 rounded-2xl border border-[#20BFC2]/20 bg-gradient-to-r from-[#20BFC2]/[0.08] to-[#E8FF00]/[0.04] p-5 sm:p-6">
+              <div className="mt-7 rounded-2xl border border-[#E5DDF0] bg-[#FFF1ED] p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-semibold text-zinc-400">
+                    <p className="text-sm font-semibold text-[#625A75]">
                       The outcome
                     </p>
 
-                    <p className="mt-2 text-lg font-bold text-white sm:text-xl">
+                    <p className="mt-2 text-lg font-bold text-[#230958] sm:text-xl">
                       Qualified sales meetings
                     </p>
                   </div>
 
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#20BFC2]/10">
-                    <CalendarCheck className="h-6 w-6 text-[#20BFC2]" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white">
+                    <CalendarCheck className="h-6 w-6 text-[#E65740]" />
                   </div>
                 </div>
 
-                <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
+                <div className="mt-5 h-2 overflow-hidden rounded-full bg-white">
                   <motion.div
                     initial={{ width: "0%" }}
                     animate={heroInView ? { width: "100%" } : {}}
                     transition={{ duration: 1.5, delay: 1 }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#20BFC2] to-[#E8FF00]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#230958] to-[#E65740]"
                   />
                 </div>
               </div>
@@ -389,19 +384,19 @@ export default function WhoWeAre() {
               initial={{ opacity: 0, y: 15, scale: 0.9 }}
               animate={heroInView ? { opacity: 1, y: 0, scale: 1 } : {}}
               transition={{ duration: 0.6, delay: 1 }}
-              className="absolute -bottom-6 left-4 rounded-2xl border border-white/10 bg-[#111818] px-5 py-4 shadow-2xl sm:-left-8"
+              className="absolute -bottom-6 left-4 rounded-2xl border border-[#E5DDF0] bg-white px-5 py-4 shadow-2xl sm:-left-8"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8FF00]/10">
-                  <Target className="h-5 w-5 text-[#E8FF00]" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1ED]">
+                  <Target className="h-5 w-5 text-[#E65740]" />
                 </div>
 
                 <div>
-                  <p className="text-base font-bold text-white">
+                  <p className="text-base font-bold text-[#230958]">
                     BANT Qualified
                   </p>
 
-                  <p className="mt-1 text-sm text-zinc-400">
+                  <p className="mt-1 text-sm text-[#625A75]">
                     Focused on buyer intent
                   </p>
                 </div>
@@ -413,7 +408,7 @@ export default function WhoWeAre() {
         {/* WHAT WE COMBINE */}
         <div
           ref={combineRef}
-          className="mt-32 border-t border-white/10 pt-20 sm:mt-40 sm:pt-28"
+          className="mt-32 border-t border-[#E5DDF0] pt-20 sm:mt-40 sm:pt-28"
         >
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <motion.div
@@ -428,23 +423,24 @@ export default function WhoWeAre() {
               </AccentHeading>
 
               <p className={`mt-6 ${sectionDescription}`}>
-                Lead generation works best when research, outreach,
-                qualification and follow-up work together. We bring these
-                activities into one coordinated process.
+                We combine targeted B2B prospecting, LinkedIn, cold calling,
+                email outreach, AI-powered sales automation, BANT qualification,
+                appointment setting, CRM and calendar automation, and human-led
+                follow-up and campaign management.
               </p>
 
-              <div className="mt-9 flex items-center gap-4 rounded-xl border border-[#20BFC2]/20 bg-[#20BFC2]/[0.06] p-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#20BFC2]/10">
-                  <Workflow className="h-6 w-6 text-[#20BFC2]" />
+              <div className="mt-9 flex items-center gap-4 rounded-xl border border-[#E5DDF0] bg-[#F0ECF8] p-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white">
+                  <Workflow className="h-6 w-6 text-[#E65740]" />
                 </div>
 
-                <p className="text-base font-bold text-white sm:text-lg">
+                <p className="text-base font-bold text-[#230958] sm:text-lg">
                   Research. Connect. Qualify. Book.
                 </p>
               </div>
             </motion.div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {combineItems.map((item, index) => {
                 const Icon = item.icon;
 
@@ -458,13 +454,15 @@ export default function WhoWeAre() {
                       delay: index * 0.07,
                     }}
                     whileHover={{ y: -5 }}
-                    className="group flex min-h-[120px] items-center gap-4 rounded-2xl border border-white/[0.09] bg-[#0B1010] p-5 transition-all duration-300 hover:border-[#20BFC2]/35 hover:bg-[#0E1717] hover:shadow-[0_12px_40px_rgba(32,191,194,0.06)] sm:p-6"
+                    className={`group flex min-h-[120px] items-center gap-4 rounded-xl border border-white p-5 transition-all duration-300 hover:border-[#E65740]/30 hover:shadow-[0_12px_35px_rgba(35,9,88,0.06)] sm:p-6 ${
+                      index % 2 === 0 ? "bg-[#F0ECF8]" : "bg-[#FFF1ED]"
+                    }`}
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E8FF00]/10 bg-[#E8FF00]/[0.06] transition-colors group-hover:bg-[#E8FF00]/[0.12]">
-                      <Icon className="h-6 w-6 text-[#E8FF00]" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white transition-colors group-hover:bg-white">
+                      <Icon className="h-6 w-6 text-[#E65740]" />
                     </div>
 
-                    <span className="text-base font-semibold leading-7 text-zinc-200 sm:text-lg">
+                    <span className="text-base font-semibold leading-7 text-[#230958] sm:text-lg">
                       {item.title}
                     </span>
                   </motion.div>
@@ -477,7 +475,7 @@ export default function WhoWeAre() {
         {/* SKILLS & EXPERTISE */}
         <div
           ref={expertiseRef}
-          className="mt-32 border-t border-white/10 pt-20 sm:mt-40 sm:pt-28"
+          className="mt-32 border-t border-[#E5DDF0] pt-20 sm:mt-40 sm:pt-28"
         >
           <div className="mx-auto max-w-4xl text-center">
             <motion.div
@@ -488,13 +486,14 @@ export default function WhoWeAre() {
               <SectionLabel>Skills &amp; Expertise</SectionLabel>
 
               <AccentHeading>
-                Expertise behind every campaign.
+                Skills &amp; Expertise We Bring to Every Campaign
               </AccentHeading>
 
               <p className={`mx-auto mt-6 max-w-3xl ${sectionDescription}`}>
-                From prospect research to CRM management, our campaigns combine
-                the skills required to turn cold prospects into qualified sales
-                conversations.
+                From BANT lead generation and appointment setting to
+                prospecting, research, outreach, qualification and sales
+                pipeline management, we bring the expertise behind every
+                campaign.
               </p>
             </motion.div>
 
@@ -509,7 +508,11 @@ export default function WhoWeAre() {
                     delay: index * 0.035,
                   }}
                   whileHover={{ scale: 1.04, y: -2 }}
-                  className="cursor-default rounded-full border border-white/10 bg-[#0B1010] px-5 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:border-[#20BFC2]/40 hover:bg-[#20BFC2]/[0.08] hover:text-white sm:text-base"
+                  className={`cursor-default rounded-full border border-[#E5DDF0] px-5 py-3 text-sm font-semibold transition-colors sm:text-base ${
+                    index % 3 === 1
+                      ? "bg-[#FFF1ED] text-[#E65740] hover:border-[#E65740]/40"
+                      : "bg-[#F0ECF8] text-[#230958] hover:border-[#230958]/30"
+                  }`}
                 >
                   {skill}
                 </motion.div>
@@ -526,9 +529,9 @@ export default function WhoWeAre() {
           transition={{ duration: 0.8 }}
           className="mt-28 sm:mt-36"
         >
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0B1010] p-7 shadow-[0_30px_100px_rgba(0,0,0,0.2)] sm:p-10 lg:p-14">
-            <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#20BFC2]/[0.08] blur-[100px]" />
-            <div className="absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#E8FF00]/[0.045] blur-[100px]" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-[#E5DDF0] bg-[#F0ECF8] p-7 shadow-[0_20px_70px_rgba(35,9,88,0.05)] sm:p-10 lg:p-14">
+            <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#E65740]/[0.07] blur-[100px]" />
+            <div className="absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#230958]/[0.06] blur-[100px]" />
 
             <div className="relative grid items-center gap-12 lg:grid-cols-[0.7fr_1.3fr]">
               <div>
@@ -539,11 +542,14 @@ export default function WhoWeAre() {
                 </AccentHeading>
 
                 <p className={`mt-6 ${sectionDescription}`}>
-                  LinkedIn, Clay, Brevo and more: the same stack behind every
-                  campaign. It powers ICP and target-account research,
-                  decision-maker identification, verified data, LinkedIn
-                  outreach automation, email marketing, follow-up sequences,
-                  cold calling support and CRM/calendar automation.
+                  <span className="font-bold text-[#E65740]">
+                    LinkedIn, Clay, Brevo and more:
+                  </span>{" "}
+                  the same stack behind every campaign. It powers ICP and
+                  target-account research, decision-maker identification and
+                  verified data, LinkedIn outreach automation, email marketing
+                  and follow-up sequences, cold calling support and CRM/calendar
+                  automation.
                 </p>
               </div>
 
@@ -559,9 +565,9 @@ export default function WhoWeAre() {
                       delay: index * 0.08,
                     }}
                     whileHover={{ y: -5 }}
-                    className="group relative flex min-h-[100px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] px-3 text-center text-base font-bold text-zinc-200 transition-all hover:border-[#20BFC2]/40 hover:bg-[#20BFC2]/[0.06] sm:min-h-[115px] sm:text-lg"
+                    className="group relative flex min-h-[100px] items-center justify-center overflow-hidden rounded-2xl border border-[#E5DDF0] bg-white px-3 text-center text-base font-bold text-[#230958] shadow-sm transition-all hover:border-[#E65740]/40 hover:shadow-md sm:min-h-[115px] sm:text-lg"
                   >
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#20BFC2]/0 to-transparent transition-all group-hover:via-[#20BFC2]" />
+                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E65740]/0 to-transparent transition-all group-hover:via-[#E65740]" />
                     {tool}
                   </motion.div>
                 ))}
@@ -573,7 +579,7 @@ export default function WhoWeAre() {
         {/* WHY LEADXDEAL */}
         <div
           ref={whyRef}
-          className="mt-32 border-t border-white/10 pt-20 sm:mt-40 sm:pt-28"
+          className="mt-32 border-t border-[#E5DDF0] pt-20 sm:mt-40 sm:pt-28"
         >
           <div className="mx-auto max-w-4xl text-center">
             <motion.div
@@ -584,16 +590,16 @@ export default function WhoWeAre() {
               <SectionLabel>Why LeadXDeal</SectionLabel>
 
               <AccentHeading>
-  Built around one simple idea.
-</AccentHeading>
+                Built around one simple idea.
+              </AccentHeading>
 
-<p className="mt-5 text-sm font-medium text-zinc-500 sm:text-base">
-  You sell. We build the pipeline.
-</p>
-</motion.div>
+              <p className="mt-5 text-sm font-medium text-[#625A75] sm:text-base">
+                You sell. We build the pipeline.
+              </p>
+            </motion.div>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {whyLeadXDeal.map((item, index) => {
               const Icon = item.icon;
 
@@ -607,35 +613,37 @@ export default function WhoWeAre() {
                     delay: index * 0.08,
                   }}
                   whileHover={{ y: -6 }}
-                  className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0B1010] p-7 transition-all duration-500 hover:border-[#20BFC2]/30 hover:shadow-[0_20px_60px_rgba(32,191,194,0.06)] sm:p-8"
+                  className={`group relative overflow-hidden rounded-xl border border-white p-7 transition-all duration-500 hover:border-[#E65740]/30 hover:shadow-[0_20px_60px_rgba(35,9,88,0.07)] sm:p-8 ${
+                    index % 2 === 0 ? "bg-[#F0ECF8]" : "bg-[#FFF1ED]"
+                  }`}
                 >
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#E8FF00]/0 blur-3xl transition-all duration-700 group-hover:bg-[#E8FF00]/[0.08]" />
+                  <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#E65740]/0 blur-3xl transition-all duration-700 group-hover:bg-[#E65740]/[0.08]" />
 
                   <div className="relative">
                     <div className="mb-7 flex items-center justify-between">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E8FF00]/15 bg-[#E8FF00]/[0.07]">
-                        <Icon className="h-7 w-7 text-[#E8FF00] transition-transform duration-300 group-hover:scale-110" />
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E65740]/15 bg-white">
+                        <Icon className="h-7 w-7 text-[#E65740] transition-transform duration-300 group-hover:scale-110" />
                       </div>
 
-                      <span className="font-mono text-sm font-bold text-[#20BFC2]/50">
+                      <span className="font-mono text-xl font-bold text-[#E65740]">
                         0{index + 1}
                       </span>
                     </div>
 
-                    <h4 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                    <h4 className="text-xl font-extrabold tracking-tight text-[#230958] sm:text-2xl">
                       {item.title}
                     </h4>
 
-                    <p className="mt-4 text-base leading-8 text-zinc-400 sm:text-lg">
+                    <p className="mt-4 text-base leading-8 text-[#625A75] sm:text-lg">
                       {item.description}
                     </p>
 
-                    <div className="mt-7 flex items-center gap-3 border-t border-white/[0.08] pt-5">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#20BFC2]/10">
-                        <Check className="h-4 w-4 text-[#20BFC2]" />
+                    <div className="mt-7 flex items-center gap-3 border-t border-[#230958]/10 pt-5">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
+                        <Check className="h-4 w-4 text-[#E65740]" />
                       </div>
 
-                      <span className="text-sm font-semibold text-zinc-400">
+                      <span className="text-sm font-semibold text-[#625A75]">
                         LeadXDeal advantage
                       </span>
                     </div>
@@ -647,28 +655,28 @@ export default function WhoWeAre() {
         </div>
 
         {/* FINAL WHATSAPP CTA */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8 }}
           className="mt-28 sm:mt-36"
         >
-          <div className="relative overflow-hidden rounded-[2rem] border border-[#E8FF00]/20 bg-gradient-to-br from-[#101515] via-[#0B1010] to-[#102020] px-6 py-14 text-center shadow-[0_0_80px_rgba(32,191,194,0.05)] sm:px-12 sm:py-20">
-            <div className="pointer-events-none absolute -left-20 -top-32 h-72 w-72 rounded-full bg-[#20BFC2]/[0.12] blur-[100px]" />
-            <div className="pointer-events-none absolute -bottom-36 -right-16 h-80 w-80 rounded-full bg-[#E8FF00]/[0.08] blur-[100px]" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-[#E5DDF0] bg-gradient-to-br from-[#F0ECF8] via-white to-[#FFF1ED] px-6 py-14 text-center shadow-[0_20px_70px_rgba(35,9,88,0.05)] sm:px-12 sm:py-20">
+            <div className="pointer-events-none absolute -left-20 -top-32 h-72 w-72 rounded-full bg-[#230958]/[0.09] blur-[100px]" />
+            <div className="pointer-events-none absolute -bottom-36 -right-16 h-80 w-80 rounded-full bg-[#E65740]/[0.08] blur-[100px]" />
 
             <div className="relative mx-auto max-w-3xl">
               <SectionLabel>Ready to grow?</SectionLabel>
 
-              <h3 className="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h3 className="text-4xl font-black leading-tight tracking-tight text-[#230958] sm:text-5xl lg:text-6xl">
                 Let&apos;s build your
-                <span className="block bg-gradient-to-r from-[#20BFC2] via-white to-[#E8FF00] bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-[#230958] via-[#51476B] to-[#E65740] bg-clip-text text-transparent">
                   sales pipeline.
                 </span>
               </h3>
 
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl sm:leading-9">
+              <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#625A75] sm:text-xl sm:leading-9">
                 Tell us about your business, your target market and your sales
                 goals. Let&apos;s explore the right approach for your team.
               </p>
@@ -680,18 +688,18 @@ export default function WhoWeAre() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discuss building your sales pipeline with LeadXDeal on WhatsApp"
-                className="group mt-9 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#E8FF00] px-8 py-4 text-base font-extrabold text-black shadow-[0_0_35px_rgba(232,255,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#f0ff45] hover:shadow-[0_0_55px_rgba(232,255,0,0.25)] sm:text-lg"
+                className="group mt-9 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#E65740] px-8 py-4 text-base font-extrabold text-white shadow-[0_0_35px_rgba(230,87,64,0.12)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#D94B35] hover:shadow-[0_0_55px_rgba(230,87,64,0.20)] sm:text-lg"
               >
                 Build My Sales Pipeline
                 <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
 
-              <p className="mt-5 text-sm font-medium text-zinc-500 sm:text-base">
+              <p className="mt-5 text-sm font-medium text-[#625A75] sm:text-base">
                 You sell. We build the pipeline.
               </p>
             </div>
           </div>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

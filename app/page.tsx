@@ -30,14 +30,14 @@ export default function Home() {
       <ProblemSolution />
       <TimelineDemo />
       <QualifiedMeeting />
-      <IntegrationsSection />
+      {/* <IntegrationsSection /> */}
       <AuroraBackgroundDemo />
       {/* <Testimonials /> */}
       <StatsSection />
       <BenefitsSection />
       <CompareOptions />
       <SomeFaq />
-      <LimitedAvailability />
+      {/* <LimitedAvailability /> */}
       <WhoWeAre />
       <FooterSection />
     </>

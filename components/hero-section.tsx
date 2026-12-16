@@ -39,7 +39,7 @@ const transitionVariants = {
 };
 
 const stats = [
-  { value: "$300", label: "one-time pilot month" },
+  { value: "$399", label: "one-time pilot month" },
   { value: "20–30+", label: "meetings / month target" },
   { value: "2022", label: "delivering since" },
   { value: "100%", label: "exclusive leads" },
@@ -149,15 +149,15 @@ Looking forward to hearing from you. Thank you!`
             className="mb-10"
           >
             <div className="inline-flex items-center gap-3">
-              <div className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl bg-[#DF583E] shadow-lg shadow-black/10 sm:h-16 sm:w-16">
-  <Image
-    src="/images/leadx.png"
-    alt="LeadXDeal"
-    fill
-    priority
-    className="object-contain p-2"
-  />
-</div>
+              <div className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl shadow-lg shadow-black/10 sm:h-16 sm:w-16">
+                <Image
+                  src="/images/leadx.png"
+                  alt="LeadXDeal"
+                  fill
+                  priority
+                  className="object-contain p-2"
+                />
+              </div>
 
               <span className="text-3xl font-black tracking-tight text-white sm:text-4xl">
                 LEAD<span className="text-[#DF583E]">X</span>DEAL
@@ -363,18 +363,16 @@ Looking forward to hearing from you. Thank you!`
               <motion.div
                 key={stat.label}
                 whileHover={{ y: -3 }}
-                className={`relative flex min-h-[135px] flex-col items-center justify-center rounded-2xl border border-[#E5DDF0] border-t-[6px] bg-[#F0ECF8] px-3 py-5 text-center transition-all duration-300 hover:bg-[#E7DFF5] sm:px-5 ${
-                  index % 2 === 0
+                className={`relative flex min-h-[135px] flex-col items-center justify-center rounded-2xl border border-[#E5DDF0] border-t-[6px] bg-[#F0ECF8] px-3 py-5 text-center transition-all duration-300 hover:bg-[#E7DFF5] sm:px-5 ${index % 2 === 0
                     ? "border-t-[#DF583E]"
                     : "border-t-[#230958]"
-                }`}
+                  }`}
               >
                 <div
-                  className={`text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl ${
-                    index % 2 === 0
+                  className={`text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl ${index % 2 === 0
                       ? "text-[#230958]"
                       : "text-[#DF583E]"
-                  }`}
+                    }`}
                 >
                   {stat.value}
                 </div>

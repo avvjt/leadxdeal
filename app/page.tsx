@@ -21,10 +21,10 @@ export default function Home() {
     <>
       <Developer />
       <HeroSection />
-      <VideoShowcase
+      {/* <VideoShowcase
         src="videos/video.mp4"
         poster="/images/poster.png"
-      />
+      /> */}
       {/* <MacbookScrollDemo /> */}
       <LogoCloud />
       <ProblemSolution />

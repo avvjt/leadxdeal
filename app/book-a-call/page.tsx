@@ -268,7 +268,7 @@ Thank you!`;
               >
                 <div className="relative h-11 w-11 sm:h-12 sm:w-12">
                   <Image
-                    src="/images/lead.png"
+                    src="/images/leadx.png"
                     alt="LeadXDeal"
                     fill
                     className="object-contain"
@@ -277,13 +277,10 @@ Thank you!`;
                   <div className="pointer-events-none absolute inset-0 rounded-full bg-[#E65740]/20 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
                 </div>
 
-                <div className="relative h-12 w-[135px] sm:h-14 sm:w-[155px]">
-                  <Image
-                    src="/images/leadtext.png"
-                    alt="LeadXDeal"
-                    fill
-                    className="object-contain"
-                  />
+                <div className="flex items-center whitespace-nowrap bg-transparent text-[23px] font-black tracking-[-1.2px] text-[#230958]">
+                  LEAD
+                  <span className="text-[#E65740]">X</span>
+                  DEAL
                 </div>
               </Link>
 

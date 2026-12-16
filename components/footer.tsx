@@ -73,7 +73,7 @@ const trustPoints = [
 ];
 
 const commercialPoints = [
-  "$300 one-month pilot",
+  "$399 one-month pilot",
   "Credited to your first monthly payment if you continue",
 ];
 

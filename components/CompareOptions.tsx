@@ -24,7 +24,7 @@ const comparisons = [
     label: "Cost Model",
     icon: CircleDollarSign,
     inHouse: "£34,200–£41,100 base salary, £40k–£75k OTE, fixed whatever the output",
-    leadxdeal: "$300 one-month pilot, then a customised monthly partnership",
+    leadxdeal: "$399 one-month pilot, then a customised monthly partnership",
   },
   {
     label: "Meetings / Month",
@@ -345,7 +345,7 @@ export default function CompareOptions() {
                   Instead of committing to the fixed costs of an in-house
                   sales team, start with our{" "}
                   <strong className="font-semibold text-[#230958]">
-                    $300 one-month Pipeline Accelerator pilot.
+                    $399 one-month Pipeline Accelerator pilot.
                   </strong>{" "}
                   Validate the campaign with a targeted audience, then
                   move into a customised monthly partnership built around
@@ -367,7 +367,7 @@ export default function CompareOptions() {
 
                 <div className="flex flex-wrap items-end gap-2">
                   <span className="text-4xl font-bold tracking-tight text-[#230958] sm:text-5xl">
-                    $300
+                    $399
                   </span>
 
                   <span className="pb-1 text-sm font-medium text-[#625D76]">
@@ -396,7 +396,7 @@ export default function CompareOptions() {
 
             <div className="relative mt-7 border-t border-[#230958]/10 pt-6">
               <p className="text-sm leading-7 text-[#625D76]">
-                Your $300 pilot investment is credited towards your
+                Your $399 pilot investment is credited towards your
                 first monthly service payment if you continue after
                 the pilot month.
               </p>

@@ -74,8 +74,8 @@ const trustPoints = [
 ];
 
 const commercialPoints = [
-  "$300 one-month pilot",
-  "$300 credited if you continue",
+  "$399 one-month pilot",
+  "$399 credited if you continue",
   "Custom monthly partnerships",
 ];
 
@@ -211,7 +211,7 @@ Thank you!`;
                   aria-label="Contact LeadXDeal on WhatsApp to discuss your sales strategy"
                   className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#E65740] px-7 py-4 text-sm font-black text-white shadow-[0_0_40px_rgba(230,87,64,0.15)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#D94B35] hover:shadow-[0_0_60px_rgba(230,87,64,0.25)]"
                 >
-                  Discuss Your $300 Pilot
+                  Discuss Your $399 Pilot
 
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1">
                     <IconArrowRight className="h-4 w-4" />

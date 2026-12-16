@@ -24,13 +24,13 @@ const faqItems: FAQItem[] = [
     question:
       "I’ve been burned by lead gen companies before. Why should I trust you?",
     answer:
-      "You can start small. The Pipeline Accelerator is a one-month, $300 pilot. If it generates no qualified prospect conversations from the agreed target audience, we’ll refund your pilot investment, subject to the agreed campaign requirements and client cooperation. We have been delivering lead generation and appointment setting since 2022.",
+      "You can start small. The Pipeline Accelerator is a one-month, $399 pilot. If it generates no qualified prospect conversations from the agreed target audience, we’ll refund your pilot investment, subject to the agreed campaign requirements and client cooperation. We have been delivering lead generation and appointment setting since 2022.",
   },
   {
     id: "faq-02",
     question: "What happens to my pilot investment if I continue?",
     answer:
-      "Your $300 pilot isn’t an additional setup fee. If you continue after the pilot month, the entire $300 is credited towards your first monthly service payment.",
+      "Your $399 pilot isn’t an additional setup fee. If you continue after the pilot month, the entire $399 is credited towards your first monthly service payment.",
   },
   {
     id: "faq-03",
@@ -72,7 +72,7 @@ const faqItems: FAQItem[] = [
     id: "faq-09",
     question: "How is pricing structured?",
     answer:
-      "There are three options: the $300 one-time Pipeline Accelerator, the customised monthly Pipeline Growth Partnership, and the Sales Conversion & Revenue Partnership (commission only, or a customised monthly base fee plus commission).",
+      "There are three options: the $399 one-time Pipeline Accelerator, the customised monthly Pipeline Growth Partnership, and the Sales Conversion & Revenue Partnership (commission only, or a customised monthly base fee plus commission).",
   },
   {
     id: "faq-10",
